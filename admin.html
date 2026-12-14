@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Pasar Tiban Bangetayu Kulon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/admin.css?v=14">
+  <link rel="stylesheet" href="css/kaos.css?v=5">
+  <link rel="stylesheet" href="css/event.css?v=4">
+  <link rel="stylesheet" href="css/admin-panitia-absensi.css?v=8">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <span class="brand">Admin <span>Pasar Tiban</span></span>
+      <div class="nav-links">
+        <a href="alokasi-lapak.html" class="nav-item">Alokasi Lapak Libur</a>
+        <a href="index.html" target="_blank" rel="noopener" class="nav-item">Lihat Web</a>
+        <button type="button" id="btnLogout" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container dashboard-main">
+    <div class="stats-row">
+      <div class="stat-card">
+        <small>Total Lapak Terdaftar</small>
+        <h3 id="countTotalLapak">0</h3>
+      </div>
+      <div class="stat-card stat-success">
+        <small>Total Lapak Aktif</small>
+        <h3 id="countLapakAktif">0</h3>
+      </div>
+      <div class="stat-card stat-danger">
+        <small>Lapak Hangus (3x Kosong / Izin)</small>
+        <h3 id="countLapakHangus">0</h3>
+      </div>
+    </div>
+
+    <div class="tab-menu" role="tablist">
+      <button type="button" class="tab-btn active" data-target="tabAbsensi">Absensi Harian</button>
+      <button type="button" class="tab-btn" data-target="tabAbsensiPanitia">Absensi Panitia</button>
+      <button type="button" class="tab-btn" data-target="tabRiwayat">Riwayat & Filter</button>
+      <button type="button" class="tab-btn" data-target="tabHangus">Lapak Hangus (3x)</button>
+      <button type="button" class="tab-btn" data-target="tabCrud">Kelola Lapak</button>
+
+      <!-- INI TOMBOL WAITING LIST YANG BARU DITAMBAHKAN -->
+      <button type="button" class="tab-btn" data-target="tabWaitingList">Waiting List</button>
+
+      <button type="button" class="tab-btn" data-target="tabPanitiaAdmin">Kelola Panitia</button>
+      <button type="button" class="tab-btn" data-target="tabPendaftaranAdmin">Pendaftaran & Member</button>
+      <button type="button" class="tab-btn" data-target="tabKaosAdmin">Kaos Pelapak</button>
+      <button type="button" class="tab-btn" data-target="tabEventAdmin">Kelola Event</button>
+      <button type="button" class="tab-btn" data-target="tabRamadhanAdmin">Lapak Ramadhan</button>
+    </div>
+
+    <section id="tabAbsensi" class="tab-panel active">
+      <!-- Pengaturan Besaran Retribusi & Denda -->
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:18px;">
+        <h4 style="margin-bottom:10px;">Pengaturan Retribusi & Denda (Status Izin = Rp 0)</h4>
+        <form id="formAbsensiConfig"
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="inputRetribusiJualan">Retribusi Jualan (Berangkat / Kosong) (Rp)</label>
+            <input type="number" id="inputRetribusiJualan" class="input-control" inputmode="numeric" min="0"
+              value="10000" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="inputDendaJumpa">Denda Jumpa Pelapak (Tanpa Izin) (Rp)</label>
+            <input type="number" id="inputDendaJumpa" class="input-control" inputmode="numeric" min="0" value="10000"
+              required>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Tarif</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Kelola Lapak Libur & Link Share ke Pelapak -->
+      <div class="card"
+        style="background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px;margin-bottom:18px;">
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h4 style="margin:0 0 3px;color:#9a3412;">Kelola Lapak Libur &amp; Link Izin Pelapak</h4>
+            <small style="color:#7c2d12;">
+              Bagikan link ini ke grup pelapak. Pelapak yang mengajukan libur otomatis tampil <strong>Libur</strong> di
+              web pengunjung &amp; terkunci <strong>Izin</strong> di absensi.
+            </small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnCopyLinkIzinLibur" class="btn btn-outline btn-sm" style="background:#fff;">
+              Salin Link Izin
+            </button>
+            <button type="button" id="btnShareWaLinkIzin" class="btn btn-primary btn-sm"
+              style="background:#16a34a;border-color:#16a34a;">
+              Share Link ke WA
+            </button>
+            <a href="izin-libur.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm"
+              style="background:#fff;">
+              Buka Form
+            </a>
+            <a href="alokasi-lapak.html" class="btn btn-primary btn-sm">
+              Alokasi Pengganti
+            </a>
+          </div>
+        </div>
+
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span id="infoLiburTanggalAdmin" style="font-size:0.84rem;font-weight:700;color:#9a3412;">
+            Pelapak Izin Libur pada tanggal terpilih: 0 lapak
+          </span>
+          <button type="button" id="btnJumpMingguLibur" class="btn btn-outline btn-sm hidden" style="background:#fff;">
+            Pilih Jadwal Minggu Terdekat
+          </button>
+        </div>
+
+        <div class="table-responsive" id="wrapTableLapakLiburAdmin">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>No. Lapak</th>
+                <th>Nama Pedagang</th>
+                <th>Alasan</th>
+                <th>Status Absensi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyLapakLiburAdmin"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <h3>Input Absensi Pedagang</h3>
+        <div class="inline-controls">
+          <select id="jenisAbsensi" class="input-control" aria-label="Jenis Absensi">
+            <option value="Jualan">Absensi Jualan (Mingguan)</option>
+            <option value="Jumpa Pelapak">Jumpa Pelapak (3 Bulanan)</option>
+          </select>
+          <input type="date" id="tanggalAbsensi" class="input-control" aria-label="Tanggal Absensi">
+          <button type="button" id="btnBerangkatSemua" class="btn btn-outline">&#10003; Berangkat Semua</button>
+          <button type="button" id="btnSimpanAbsensi" class="btn btn-primary">Simpan Absensi</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Jenis Jualan</th>
+              <th>Status Kehadiran</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAbsensiHarian"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab Absensi Panitia 1-Klik -->
+    <section id="tabAbsensiPanitia" class="tab-panel">
+      <div class="apa-wrapper">
+        <div class="apa-stats">
+          <div class="apa-stat-card">
+            <small>Total Panitia</small>
+            <strong id="apaStatTotal">0</strong>
+          </div>
+          <div class="apa-stat-card is-hadir">
+            <small>Sudah Hadir</small>
+            <strong id="apaStatHadir">0</strong>
+          </div>
+          <div class="apa-stat-card is-belum">
+            <small>Belum Hadir</small>
+            <strong id="apaStatBelum">0</strong>
+          </div>
+        </div>
+
+        <div class="apa-toolbar">
+          <div class="apa-field">
+            <label for="apaJenisKegiatan">Jenis Kegiatan</label>
+            <select id="apaJenisKegiatan" class="input-control">
+              <option value="Pasar Minggu">Pasar Minggu</option>
+              <option value="Jumpa Pelapak">Jumpa Pelapak</option>
+              <option value="Jumpa Panitia">Jumpa Panitia</option>
+              <option value="Kerja Bakti">Kerja Bakti</option>
+            </select>
+          </div>
+          <div class="apa-field">
+            <label for="apaTanggal">Tanggal</label>
+            <input type="date" id="apaTanggal" class="input-control">
+          </div>
+          <div class="apa-field apa-field-search">
+            <label for="apaSearch">Cari Nama Panitia</label>
+            <input type="search" id="apaSearch" class="input-control" placeholder="Ketik nama atau jabatan panitia...">
+          </div>
+        </div>
+
+        <div class="apa-filter-bar">
+          <div class="apa-filter-pills" id="apaFilterStatus">
+            <button type="button" class="apa-pill active" data-filter="BELUM">Belum Hadir</button>
+            <button type="button" class="apa-pill" data-filter="HADIR">Sudah Hadir</button>
+            <button type="button" class="apa-pill" data-filter="ALL">Semua</button>
+          </div>
+          <button type="button" id="btnExportAbsensiPanitia" class="apa-btn-export">
+            &#128229; Export CSV
+          </button>
+        </div>
+
+        <div class="card" style="background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong style="color:#9f1239;font-size:0.9rem;">Bersihkan Riwayat Kehadiran Panitia</strong>
+              <div style="color:#881337;font-size:0.8rem;">Hapus permanen data absensi panitia yang sudah lebih dari 1
+                tahun lalu.</div>
+            </div>
+            <button type="button" id="btnPruneAbsensiPanitia" class="btn btn-danger btn-sm">Hapus Data &gt; 1 Tahun
+              Lalu</button>
+          </div>
+        </div>
+
+        <div id="adminPanitiaAbsensiList" class="apa-list">
+          <div class="apa-empty">Memuat daftar panitia...</div>
+        </div>
+
+        <!-- Rekap Absensi Panitia Modern UI + Share Kartu WA -->
+        <div class="card rekap-panitia-box">
+          <div class="rekap-panitia-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Rakyat"
+                style="width:46px;height:46px;object-fit:contain;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:4px;"
+                onerror="this.style.display='none'">
+              <div>
+                <h3 style="margin-bottom:4px;">Rekap Absensi Seluruh Panitia</h3>
+                <small id="apaRekapSubtitle" style="color:#64748b;">
+                  Batas tepat waktu: <strong>06:15 WIB</strong> &bull; Hijau = Tepat Waktu, Merah = Terlambat
+                </small>
+              </div>
+            </div>
+            <div class="rekap-panitia-actions">
+              <select id="apaShareMode" class="input-control apa-share-select" aria-label="Pilih Data Share WA">
+                <option value="HADIR">Yang Berangkat (Terlambat &rarr; Tepat)</option>
+                <option value="TERLAMBAT">Khusus Terlambat</option>
+                <option value="TIDAK_HADIR">Khusus Tidak Hadir</option>
+                <option value="SEMUA">Semua Panitia (Terpisah)</option>
+              </select>
+              <button type="button" id="btnShareKartuWaPanitia" class="btn btn-primary btn-sm"
+                style="background:#16a34a;border-color:#16a34a;">
+                &#128247; Share Kartu WA (PNG)
+              </button>
+              <button type="button" id="btnShareWaPanitia" class="btn btn-outline btn-sm">
+                &#128172; Share Teks WA
+              </button>
+            </div>
+          </div>
+
+          <div id="rekapPanitiaCards" class="rekap-panitia-grid">
+            <div class="apa-empty">Memuat rekap absensi panitia...</div>
+          </div>
+        </div>
+
+        <!-- Riwayat, Filter, Edit & Hapus Absensi Panitia -->
+        <div class="card rekap-panitia-box" style="margin-top: 8px;">
+          <div class="rekap-panitia-header">
+            <div>
+              <h3 style="margin-bottom:4px;">Riwayat &amp; Filter Absensi Panitia</h3>
+              <small id="apaRiwayatCountInfo" style="color:#64748b;">Menampilkan 0 catatan absensi</small>
+            </div>
+            <button type="button" id="btnResetFilterRiwayatPanitia" class="btn btn-outline btn-sm">
+              Reset Filter
+            </button>
+          </div>
+
+          <div class="apa-riwayat-filters">
+            <div class="apa-field">
+              <label for="apaRiwayatFilterPanitia">Filter Panitia</label>
+              <select id="apaRiwayatFilterPanitia" class="input-control">
+                <option value="ALL">Semua Panitia</option>
+              </select>
+            </div>
+            <div class="apa-field">
+              <label for="apaRiwayatFilterJenis">Jenis Kegiatan</label>
+              <select id="apaRiwayatFilterJenis" class="input-control">
+                <option value="ALL">Semua Kegiatan</option>
+                <option value="Pasar Minggu">Pasar Minggu</option>
+                <option value="Jumpa Pelapak">Jumpa Pelapak</option>
+                <option value="Jumpa Panitia">Jumpa Panitia</option>
+                <option value="Kerja Bakti">Kerja Bakti</option>
+              </select>
+            </div>
+            <div class="apa-field">
+              <label for="apaRiwayatFilterStatus">Status Kehadiran</label>
+              <select id="apaRiwayatFilterStatus" class="input-control">
+                <option value="ALL">Semua Status</option>
+                <option value="TEPAT">Tepat Waktu (&le; 06:15 WIB)</option>
+                <option value="TERLAMBAT">Terlambat (&gt; 06:15 WIB)</option>
+                <option value="HADIR">Hadir (Non-Pasar Minggu)</option>
+                <option value="TIDAK_HADIR">Tidak Hadir</option>
+              </select>
+            </div>
+            <div class="apa-field">
+              <label for="apaRiwayatFilterTanggal">Tanggal</label>
+              <input type="date" id="apaRiwayatFilterTanggal" class="input-control">
+            </div>
+          </div>
+
+          <div class="table-responsive" style="margin-top:14px;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Jam Hadir</th>
+                  <th>Nama Panitia</th>
+                  <th>Jenis Kegiatan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRiwayatAbsensiPanitia"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabRiwayat" class="tab-panel">
+      <div class="panel-header">
+        <h3>Riwayat Absensi Pedagang</h3>
+        <div class="inline-controls">
+          <select id="filterJenisAbsensi" class="input-control" aria-label="Filter Jenis Absensi">
+            <option value="ALL">Semua Jenis</option>
+            <option value="Jualan">Jualan</option>
+            <option value="Jumpa Pelapak">Jumpa Pelapak</option>
+          </select>
+          <select id="filterStatus" class="input-control" aria-label="Filter Status Kehadiran">
+            <option value="ALL">Semua Status</option>
+            <option value="Berangkat">Berangkat</option>
+            <option value="Izin">Izin</option>
+            <option value="Kosong">Kosong</option>
+          </select>
+          <input type="date" id="filterTanggal" class="input-control" aria-label="Filter Tanggal">
+          <button type="button" id="btnResetFilter" class="btn btn-outline btn-sm">Reset</button>
+          <button type="button" id="btnCetakPdfAbsensi" class="btn btn-primary btn-sm">Cetak PDF</button>
+        </div>
+      </div>
+
+      <!-- Kotak Pembersihan Riwayat Absensi -->
+      <div class="card"
+        style="background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:16px;margin-bottom:20px;">
+        <div style="margin-bottom:14px;">
+          <strong style="color:#9f1239;font-size:0.95rem;">Pembersihan Data Riwayat Kehadiran Pelapak</strong>
+          <div style="color:#881337;font-size:0.85rem;">Pilih metode penghapusan data secara massal (tindakan ini
+            permanen dan tidak dapat dibatalkan).</div>
+        </div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div
+            style="display:flex;align-items:center;gap:6px;background:#ffe4e6;padding:6px;border-radius:8px;border:1px solid #fda4af;">
+            <input type="date" id="bulkDeleteTanggal" class="input-control"
+              style="width:140px;padding:4px 8px;font-size:0.85rem;" aria-label="Tanggal Hapus">
+            <button type="button" id="btnBulkDeleteTanggal" class="btn btn-danger btn-sm">Hapus by Tanggal</button>
+          </div>
+          <button type="button" id="btnPruneAbsensiPelapak" class="btn btn-outline btn-sm"
+            style="color:#9f1239;border-color:#fda4af;background:#fff;">Hapus Data &gt; 1 Tahun</button>
+          <button type="button" id="btnBulkDeleteSemua" class="btn btn-danger btn-sm"
+            style="background:#be123c;border-color:#be123c;">Hapus SEMUA Data</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Jenis Jualan</th>
+              <th>Status</th>
+              <th>Tagihan</th>
+              <th>Lunas</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRiwayatAbsensi"></tbody>
+        </table>
+      </div>
+
+      <!-- Input Cicilan & Riwayat Pembayaran Cicilan -->
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-top:24px;">
+        <h3 style="margin-bottom:6px;">Pembayaran Cicilan Tagihan Pedagang</h3>
+        <p style="color:#64748b;font-size:0.88rem;margin-bottom:14px;">
+          Catat cicilan pedagang yang belum lunas. Sisa tagihan akan otomatis berkurang setiap cicilan masuk, dan terus
+          bertambah jika kembali kosong tanpa izin.
+        </p>
+
+        <form id="formCicilanAbsensi"
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin-bottom:20px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanLapakId">Pilih Pedagang (Sisa Tagihan)</label>
+            <select id="cicilanLapakId" class="input-control" required></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanTanggal">Tanggal Bayar</label>
+            <input type="date" id="cicilanTanggal" class="input-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanNominal">Nominal Cicilan (Rp)</label>
+            <input type="number" id="cicilanNominal" class="input-control" inputmode="numeric" min="500"
+              placeholder="Contoh: 5000" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanKeterangan">Keterangan (Opsional)</label>
+            <input type="text" id="cicilanKeterangan" class="input-control" placeholder="Contoh: Cicilan ke-1">
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary btn-block">Catat Cicilan</button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom:10px;">Riwayat Pembayaran Cicilan</h4>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>No. Lapak</th>
+                <th>Nama Pedagang</th>
+                <th>Nominal</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRiwayatCicilan"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabHangus" class="tab-panel">
+      <div class="panel-header">
+        <h3>Lapak Hangus (3x Berturut-turut Kosong / Izin)</h3>
+      </div>
+      <div
+        style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.9rem;line-height:1.5;">
+        <strong>Catatan Aturan:</strong> Jika pedagang <strong>Izin sampai 3 kali berturut-turut</strong> atau
+        <strong>Kosong 3 kali berturut-turut</strong>, status lapak menjadi <strong>HANGUS</strong> dan wajib membayar
+        pendaftaran ulang sebesar <strong class="text-biaya-pendaftaran">-</strong>.
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Jenis Jualan</th>
+              <th>No. HP</th>
+              <th>3 Tanggal Kosong / Izin</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyLapakHangus"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabCrud" class="tab-panel">
+      <div class="panel-header">
+        <h3>Manajemen Data Lapak & Pedagang</h3>
+        <button type="button" id="btnTambahLapak" class="btn btn-primary">+ Tambah Lapak</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Jenis Jualan</th>
+              <th>No. HP</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCrudLapak"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabWaitingList" class="tab-panel">
+      <!-- Card Rekap & Share -->
+      <div class="card rekap-panitia-box" style="margin-top: 0; margin-bottom: 20px;">
+        <div class="rekap-panitia-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban"
+              style="width:46px;height:46px;object-fit:contain;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:4px;"
+              onerror="this.style.display='none'">
+            <div>
+              <h3 style="margin-bottom:4px;">Rekap Waiting List Pelapak</h3>
+              <small style="color:#64748b;">
+                Total Antrian Saat Ini: <strong id="wlTotalCount" style="color:#2563eb;font-size:0.95rem;">0</strong>
+                Calon Pelapak
+              </small>
+            </div>
+          </div>
+          <div class="rekap-panitia-actions">
+            <button type="button" id="btnShareWlKartu" class="btn btn-primary btn-sm"
+              style="background:#16a34a;border-color:#16a34a;">
+              &#128247; Share Kartu WA (PNG)
+            </button>
+            <button type="button" id="btnShareWlTeks" class="btn btn-outline btn-sm">
+              &#128172; Share Teks WA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <h3>Daftar Antrian (Waiting List) Calon Pelapak</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Antrian</th>
+              <th>Nama Lengkap</th>
+              <th>Jenis Jualan</th>
+              <th>No. WhatsApp</th>
+              <th>Alamat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyWaitingList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab Kelola Panitia -->
+    <section id="tabPanitiaAdmin" class="tab-panel">
+      <div class="panel-header">
+        <h3 id="formPanitiaTitle">Tambah Panitia Baru</h3>
+      </div>
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <form id="formAdminPanitia">
+          <input type="hidden" id="panitiaId">
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:14px;align-items:center;">
+            <div>
+              <div class="form-group">
+                <label for="panitiaNama">Nama Lengkap</label>
+                <input type="text" id="panitiaNama" class="input-control" placeholder="Nama lengkap panitia" required>
+              </div>
+              <div class="form-group">
+                <label for="panitiaFoto">Foto Panitia (Opsional &bull; Maks. 2 MB)</label>
+                <input type="file" id="panitiaFoto" class="input-control" accept=".jpg,.jpeg,.png,.webp,image/*">
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <img id="adminPanitiaFotoPreview" src="https://placehold.co/240x240/eff6ff/2563eb?text=Foto+Panitia"
+                alt="Preview Foto Panitia"
+                style="width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid #bfdbfe;background:#f8fafc;cursor:pointer;"
+                title="Klik untuk melihat ukuran penuh">
+              <div id="panitiaFotoInfo" style="font-size:0.78rem;color:#64748b;margin-top:6px;">
+                Belum ada foto dipilih
+              </div>
+              <button type="button" id="btnHapusPreviewFotoPanitia" class="btn btn-outline btn-sm hidden"
+                style="margin-top:6px;">Batal Pilih Foto</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div class="form-group">
+              <label for="panitiaJabatan">Jabatan</label>
+              <input type="text" id="panitiaJabatan" class="input-control"
+                placeholder="Contoh: Ketua / Bendahara / Anggota" required>
+            </div>
+            <div class="form-group">
+              <label for="panitiaBidang">Bidang Kepengurusan Paguyuban</label>
+              <input type="text" id="panitiaBidang" class="input-control"
+                placeholder="Contoh: Humas / Keamanan / Kebersihan" required>
+            </div>
+            <div class="form-group">
+              <label for="panitiaNoHp">Nomor WA Aktif</label>
+              <input type="tel" id="panitiaNoHp" class="input-control" inputmode="tel" placeholder="0812xxxxxxxx"
+                required>
+            </div>
+            <div class="form-group">
+              <label for="panitiaUsername">Username Login (Opsional)</label>
+              <input type="text" id="panitiaUsername" class="input-control" placeholder="Otomatis jika dikosongkan">
+            </div>
+            <div class="form-group">
+              <label for="panitiaPassword">Password Login (Opsional)</label>
+              <div class="password-input-wrap">
+                <input type="password" id="panitiaPassword" class="input-control"
+                  placeholder="Default: panitia123 (jika kosong)">
+                <button type="button" id="btnTogglePassPanitiaForm" class="btn-toggle-password"
+                  aria-label="Tampilkan password" title="Tampilkan / Sembunyikan Password">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="panitiaAlamat">Alamat (Opsional)</label>
+            <textarea id="panitiaAlamat" class="input-control" rows="2"
+              placeholder="Tuliskan alamat lengkap panitia..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" id="btnSubmitPanitia" class="btn btn-primary">Simpan Panitia</button>
+            <button type="button" id="btnBatalEditPanitia" class="btn btn-outline hidden">Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-header">
+        <h3>Daftar Panitia Paguyuban</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Nama Lengkap</th>
+              <th>Jabatan</th>
+              <th>Bidang Kepengurusan</th>
+              <th>No. WA</th>
+              <th>Alamat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCrudPanitia"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab Pendaftaran & Status Member -->
+    <section id="tabPendaftaranAdmin" class="tab-panel">
+      <div class="panel-header">
+        <h3>Pengaturan Biaya Pendaftaran & Rekening</h3>
+      </div>
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <form id="formPendaftaranConfig"
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="adminDaftarBiaya">Biaya Pendaftaran (Rp)</label>
+            <input type="number" id="adminDaftarBiaya" class="input-control" inputmode="numeric" min="0" value="30000"
+              required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="adminDaftarBank">Nama Bank / E-Wallet</label>
+            <input type="text" id="adminDaftarBank" class="input-control" placeholder="Contoh: BRI / BCA / DANA">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="adminDaftarRekening">Nomor Rekening</label>
+            <input type="text" id="adminDaftarRekening" class="input-control" placeholder="Contoh: 1234-01-000123-50-1">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="adminDaftarAtasNama">Atas Nama</label>
+            <input type="text" id="adminDaftarAtasNama" class="input-control"
+              placeholder="Contoh: Bendahara Pasar Tiban">
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Pengaturan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Catat Pembayaran Pendaftaran Tunai -->
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <h4 style="margin-bottom:10px;">Catat Pembayaran Pendaftaran Tunai (Langsung Lunas)</h4>
+        <form id="formPendaftaranTunai"
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="daftarTunaiLapakId">Pilih Pelapak</label>
+            <select id="daftarTunaiLapakId" class="input-control" required></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="daftarTunaiTanggal">Tanggal Bayar</label>
+            <input type="date" id="daftarTunaiTanggal" class="input-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="daftarTunaiNominal">Nominal (Rp)</label>
+            <input type="number" id="daftarTunaiNominal" class="input-control" inputmode="numeric" readonly
+              style="background:#f8fafc;" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="daftarTunaiKeterangan">Keterangan (Opsional)</label>
+            <input type="text" id="daftarTunaiKeterangan" class="input-control"
+              placeholder="Contoh: Bayar tunai daftar ulang">
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary btn-block">Catat Bayar Tunai</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Riwayat & Verifikasi Bukti Transfer Pendaftaran -->
+      <div class="panel-header">
+        <h3>Riwayat & Verifikasi Pembayaran Pendaftaran</h3>
+      </div>
+      <div class="table-responsive" style="margin-bottom:24px;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Metode</th>
+              <th>Nominal</th>
+              <th>Bukti Transfer</th>
+              <th>Status & Ket.</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRiwayatPendaftaranAdmin"></tbody>
+        </table>
+      </div>
+
+      <!-- Status Member Semua Pelapak -->
+      <div class="panel-header">
+        <h3>Status Pendaftaran & Member Pelapak</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Jenis Jualan</th>
+              <th>Status Pendaftaran</th>
+              <th>Status Member</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyStatusPendaftaran"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tabKaosAdmin" class="tab-panel">
+      <div class="panel-header">
+        <h3>Pengaturan Desain, Harga, Rekening & Ukuran Kaos</h3>
+      </div>
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <form id="formKaosConfig">
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px;">
+            <div>
+              <div class="form-group">
+                <label for="adminKaosHarga">Harga per 1 Kaos (Rp)</label>
+                <input type="number" id="adminKaosHarga" class="input-control" inputmode="numeric" min="1000" required>
+              </div>
+              <div class="form-group">
+                <label for="adminKaosGambar">Upload Gambar Desain Kaos (Maks. 2 MB)</label>
+                <input type="file" id="adminKaosGambar" class="input-control" accept=".jpg,.jpeg,.png,.webp,image/*">
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <img id="adminKaosPreview" src="https://placehold.co/320x200/eff6ff/2563eb?text=Preview+Desain"
+                alt="Preview Desain Kaos"
+                style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;">
+            </div>
+          </div>
+
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+            <div class="form-group">
+              <label for="adminKaosBank">Nama Bank / E-Wallet</label>
+              <input type="text" id="adminKaosBank" class="input-control" placeholder="Contoh: BRI / BCA / DANA">
+            </div>
+            <div class="form-group">
+              <label for="adminKaosRekening">Nomor Rekening</label>
+              <input type="text" id="adminKaosRekening" class="input-control" placeholder="Contoh: 1234-01-000123-50-1">
+            </div>
+            <div class="form-group">
+              <label for="adminKaosAtasNama">Atas Nama</label>
+              <input type="text" id="adminKaosAtasNama" class="input-control"
+                placeholder="Contoh: Bendahara Pasar Tiban">
+            </div>
+            <div class="form-group">
+              <label for="adminKaosWaPanitia">No. WA Konfirmasi Panitia</label>
+              <input type="tel" id="adminKaosWaPanitia" class="input-control" inputmode="tel" placeholder="082141730797"
+                value="082141730797" required>
+            </div>
+            <div class="form-group">
+              <label for="adminKaosMinKuota">Minimal Kuota Proses (pcs)</label>
+              <input type="number" id="adminKaosMinKuota" class="input-control" inputmode="numeric" min="1" value="12"
+                required>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom:10px;">Daftar Ukuran (Panjang & Lebar dalam cm)</h4>
+          <div class="table-responsive" style="margin-bottom:16px;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Ukuran</th>
+                  <th>Panjang (cm)</th>
+                  <th>Lebar (cm)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyAdminSizeChart"></tbody>
+            </table>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Simpan Pengaturan Kaos</button>
+        </form>
+      </div>
+
+      <div class="panel-header"
+        style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3>Daftar Pesanan Kaos Pelapak</h3>
+        <span id="adminKaosKuotaInfo" class="badge badge-aktif">Terkumpul: 0 / 12 pcs</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>No. Lapak</th>
+              <th>Nama Pedagang</th>
+              <th>Ukuran & Lengan</th>
+              <th>Jumlah</th>
+              <th>Estimasi Total</th>
+              <th>Bukti Bayar</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAdminPesananKaos"></tbody>
+        </table>
+      </div>
+
+      <!-- Pembayaran Cicilan Kaos Pelapak -->
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-top:24px;">
+        <h3 style="margin-bottom:6px;">Pembayaran Cicilan Kaos Pelapak</h3>
+        <p style="color:#64748b;font-size:0.88rem;margin-bottom:14px;">
+          Catat cicilan pesanan kaos pedagang. Sisa tagihan otomatis berkurang dan status pembayaran menjadi Lunas saat
+          total bayar mencapai harga pesanan.
+        </p>
+
+        <form id="formCicilanKaos"
+          style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin-bottom:20px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanKaosPesananId">Pilih Pesanan Kaos (Sisa)</label>
+            <select id="cicilanKaosPesananId" class="input-control" required></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanKaosTanggal">Tanggal Bayar</label>
+            <input type="date" id="cicilanKaosTanggal" class="input-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanKaosNominal">Nominal Cicilan (Rp)</label>
+            <input type="number" id="cicilanKaosNominal" class="input-control" inputmode="numeric" min="1000"
+              placeholder="Contoh: 25000" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="cicilanKaosKeterangan">Keterangan (Opsional)</label>
+            <input type="text" id="cicilanKaosKeterangan" class="input-control" placeholder="Contoh: DP / Cicilan ke-1">
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary btn-block">Catat Cicilan</button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom:10px;">Riwayat Pembayaran Cicilan Kaos</h4>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>No. Lapak</th>
+                <th>Nama Pedagang</th>
+                <th>Pesanan</th>
+                <th>Nominal</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRiwayatCicilanKaos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Kelola Event -->
+    <section id="tabEventAdmin" class="tab-panel">
+      <div class="panel-header">
+        <h3 id="formEventTitle">Tambah Event Baru</h3>
+      </div>
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <form id="formAdminEvent">
+          <input type="hidden" id="eventId">
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:14px;">
+            <div>
+              <div class="form-group">
+                <label for="eventNama">Nama Event</label>
+                <input type="text" id="eventNama" class="input-control"
+                  placeholder="Contoh: Festival Kuliner Pasar Tiban" required>
+              </div>
+              <div class="form-group">
+                <label for="eventPoster">Upload Poster Event (Opsional &bull; Maks. 2 MB)</label>
+                <input type="file" id="eventPoster" class="input-control" accept=".jpg,.jpeg,.png,.webp,image/*">
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <img id="adminEventPosterPreview" class="admin-event-preview"
+                src="https://placehold.co/400x240/eff6ff/2563eb?text=Preview+Poster+Event" alt="Preview Poster Event">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div class="form-group">
+              <label for="eventTanggal">Tanggal Event</label>
+              <input type="date" id="eventTanggal" class="input-control" required>
+            </div>
+            <div class="form-group">
+              <label for="eventJam">Jam Event</label>
+              <input type="text" id="eventJam" class="input-control" placeholder="Contoh: 06:00 - 11:00 WIB" required>
+            </div>
+            <div class="form-group">
+              <label for="eventLokasi">Lokasi Event</label>
+              <input type="text" id="eventLokasi" class="input-control" placeholder="Contoh: Lapangan Bangetayu Kulon"
+                required>
+            </div>
+            <div class="form-group">
+              <label for="eventSponsor">Sponsorship (Opsional)</label>
+              <input type="text" id="eventSponsor" class="input-control"
+                placeholder="Contoh: Bank Jateng, UMKM Semarang">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventHastag">Hastag (Pisahkan dengan spasi)</label>
+            <input type="text" id="eventHastag" class="input-control"
+              placeholder="Contoh: #PasarTiban #BangetayuKulon #KulinerSemarang">
+          </div>
+
+          <div class="form-group">
+            <label for="eventDeskripsi">Deskripsi Event (Opsional)</label>
+            <textarea id="eventDeskripsi" class="input-control" rows="3"
+              placeholder="Tuliskan detail acara, rangkaian kegiatan, atau informasi menarik lainnya..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" id="btnSubmitEvent" class="btn btn-primary">Simpan Event</button>
+            <button type="button" id="btnBatalEditEvent" class="btn btn-outline hidden">Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card"
+        style="background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:14px 16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="color:#9f1239;font-size:0.9rem;">Bersihkan Riwayat Event Lama</strong>
+            <div style="color:#881337;font-size:0.8rem;">Hapus permanen event yang tanggalnya sudah lebih dari 6 bulan
+              lalu.</div>
+          </div>
+          <button type="button" id="btnPruneEvents" class="btn btn-danger btn-sm">Hapus Event &gt; 6 Bulan Lalu</button>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <h3>Daftar Event Pasar Tiban</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Poster</th>
+              <th>Nama Event & Hastag</th>
+              <th>Tanggal & Jam</th>
+              <th>Lokasi & Sponsor</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAdminEvent"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab Lapak Ramadhan -->
+    <section id="tabRamadhanAdmin" class="tab-panel">
+      <div class="card"
+        style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h3 style="margin-bottom:4px;">Pengaturan Pendaftaran & Retribusi Lapak Ramadhan</h3>
+            <p style="color:#64748b;font-size:0.86rem;margin:0;">
+              Aktifkan menjelang Ramadhan dan atur besaran retribusi harian sesuai ketentuan tahun berjalan.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <input type="text" id="rmJudulInput" class="input-control" value="Lapak Ramadhan"
+              style="width:auto;min-width:170px;" aria-label="Judul Section Ramadhan">
+            <input type="number" id="rmTarifInput" class="input-control" min="0" step="500" value="5000"
+              style="width:auto;min-width:140px;" placeholder="Retribusi (Rp)" aria-label="Tarif Retribusi Ramadhan">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="rmToggleAktif">
+              <span>Aktifkan di Web Pengunjung</span>
+            </label>
+            <button type="button" id="btnSimpanRmConfig" class="btn btn-primary btn-sm">Simpan Pengaturan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <h3>Input Absensi Kehadiran Ramadhan (3x Tidak Berangkat = Hangus)</h3>
+        <div class="inline-controls">
+          <input type="date" id="rmTanggalAbsensi" class="input-control" aria-label="Tanggal Absensi Ramadhan">
+          <button type="button" id="btnRmBerangkatSemua" class="btn btn-outline">&#10003; Berangkat Semua</button>
+          <button type="button" id="btnSimpanRmAbsensi" class="btn btn-primary">Simpan Absensi Ramadhan</button>
+        </div>
+      </div>
+      <div class="table-responsive" style="margin-bottom:24px;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>No. Lapak</th>
+              <th>Nama Lengkap</th>
+              <th>Jenis Jualan</th>
+              <th>Status Lapak</th>
+              <th>Status Kehadiran</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRmAbsensi"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-header">
+        <h3>Validasi Pendaftar & Penentuan Nomor Lapak Ramadhan</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nama Lengkap</th>
+              <th>Jenis Jualan</th>
+              <th>No. WA & Alamat</th>
+              <th>No. Lapak</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRmPendaftar"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalLapak" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tambah Lapak</h3>
+        <button type="button" id="btnCloseModal" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formLapak">
+        <input type="hidden" id="lapakId">
+        <div class="form-group">
+          <label for="nomorLapak">Nomor Lapak</label>
+          <input type="text" id="nomorLapak" class="input-control" placeholder="Contoh: A-05" required>
+        </div>
+        <div class="form-group">
+          <label for="namaPedagang">Nama Pedagang</label>
+          <input type="text" id="namaPedagang" class="input-control" placeholder="Nama lengkap pedagang" required>
+        </div>
+        <div class="form-group">
+          <label for="jenisJualan">Jenis Jualan</label>
+          <input type="text" id="jenisJualan" class="input-control" placeholder="Contoh: Kuliner / Pakaian" required>
+        </div>
+        <div class="form-group">
+          <label for="noHp">Nomor HP (WhatsApp)</label>
+          <input type="tel" id="noHp" class="input-control" inputmode="tel" placeholder="0812xxxxxxxx" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnBatalModal" class="btn btn-outline">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalEditAbsensi" class="modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modalEditAbsensiTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalEditAbsensiTitle">Edit Riwayat Absensi</h3>
+        <button type="button" id="btnCloseEditAbsensi" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formEditAbsensi">
+        <input type="hidden" id="editAbsensiId">
+        <div class="form-group">
+          <label for="editAbsensiPedagang">Pedagang</label>
+          <input type="text" id="editAbsensiPedagang" class="input-control" readonly style="background:#f8fafc;">
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiTanggal">Tanggal</label>
+          <input type="date" id="editAbsensiTanggal" class="input-control" required>
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiJenis">Jenis Absensi</label>
+          <select id="editAbsensiJenis" class="input-control" required>
+            <option value="Jualan">Jualan</option>
+            <option value="Jumpa Pelapak">Jumpa Pelapak</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiStatus">Status Kehadiran</label>
+          <select id="editAbsensiStatus" class="input-control" required>
+            <option value="Berangkat">Berangkat</option>
+            <option value="Izin">Izin</option>
+            <option value="Kosong">Kosong</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnBatalEditAbsensi" class="btn btn-outline">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalEditAbsensiPanitia" class="modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modalEditAbsensiPanitiaTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalEditAbsensiPanitiaTitle">Edit Absensi Panitia</h3>
+        <button type="button" id="btnCloseEditAbsensiPanitia" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formEditAbsensiPanitia">
+        <input type="hidden" id="editAbsensiPanitiaId">
+        <div class="form-group">
+          <label for="editAbsensiPanitiaNama">Nama Panitia</label>
+          <input type="text" id="editAbsensiPanitiaNama" class="input-control" readonly style="background:#f8fafc;">
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiPanitiaTanggal">Tanggal</label>
+          <input type="date" id="editAbsensiPanitiaTanggal" class="input-control" required>
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiPanitiaWaktu">Jam Kedatangan (WIB)</label>
+          <input type="time" id="editAbsensiPanitiaWaktu" class="input-control" step="1" required>
+          <small style="color:#64748b;font-size:0.78rem;display:block;margin-top:4px;">
+            Batas tepat waktu Pasar Minggu: &le; 06:15:00 WIB.
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiPanitiaJenis">Jenis Kegiatan</label>
+          <select id="editAbsensiPanitiaJenis" class="input-control" required>
+            <option value="Pasar Minggu">Pasar Minggu</option>
+            <option value="Jumpa Pelapak">Jumpa Pelapak</option>
+            <option value="Jumpa Panitia">Jumpa Panitia</option>
+            <option value="Kerja Bakti">Kerja Bakti</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editAbsensiPanitiaStatus">Status Kehadiran</label>
+          <select id="editAbsensiPanitiaStatus" class="input-control" required>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnBatalEditAbsensiPanitia" class="btn btn-outline">Batal</button>
+          <button type="submit" id="btnSubmitEditAbsensiPanitia" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalResetPasswordPanitia" class="modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modalResetPassPanitiaTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalResetPassPanitiaTitle">Ubah Password Panitia</h3>
+        <button type="button" id="btnCloseResetPassPanitia" class="btn-close" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formResetPasswordPanitia">
+        <input type="hidden" id="resetPassPanitiaId">
+        <div class="form-group">
+          <label for="resetPassPanitiaNama">Nama Panitia</label>
+          <input type="text" id="resetPassPanitiaNama" class="input-control" readonly style="background:#f8fafc;">
+        </div>
+        <div class="form-group">
+          <label for="resetPassPanitiaBaru">Password Baru</label>
+          <input type="password" id="resetPassPanitiaBaru" class="input-control" minlength="4"
+            placeholder="Minimal 4 karakter" required>
+        </div>
+        <div class="form-group">
+          <label for="rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh">Konfirmasi Password Baru</label>
+          <input type="password" id="rfcCCMt9jxJsDqTBXGeaCrr616tdvW3emh" class="input-control" minlength="4"
+            placeholder="Ketik ulang password baru" required>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;color:#475569;cursor:pointer;">
+          <input type="checkbox" id="toggleLihatPassPanitia"> Tampilkan password
+        </label>
+        <div class="modal-footer">
+          <button type="button" id="btnBatalResetPassPanitia" class="btn btn-outline">Batal</button>
+          <button type="submit" id="btnSubmitResetPassPanitia" class="btn btn-primary">Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/core/api.js?v=29"></script>
+  <script src="js/core/toast.js?v=4"></script>
+  <script src="js/core/confirm.js?v=5"></script>
+  <script src="js/features/auth.js?v=7"></script>
+  <script src="js/features/admin-lapak.js?v=7"></script>
+  <script src="js/features/admin-absensi.js?v=16"></script>
+  <script src="js/features/admin-panitia-absensi.js?v=13"></script>
+  <script src="js/features/admin-panitia.js?v=7"></script>
+  <script src="js/features/admin-pendaftaran.js?v=8"></script>
+  <script src="js/features/admin-kaos.js?v=9"></script>
+  <script src="js/features/admin-event.js?v=5"></script>
+  <script src="js/features/admin-waiting.js?v=4"></script>
+  <script src="js/features/admin-ramadhan.js?v=5"></script>
+  <script src="js/pages/admin-init.js?v=14"></script>
+</body>
+
+</html>

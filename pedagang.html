@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pedagang - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=8">
+    <link rel="stylesheet" href="css/pedagang.css?v=9">
+    <link rel="stylesheet" href="css/kaos.css?v=3">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="pedagang.html" class="brand" style="text-decoration:none;">Portal Pedagang <span>Pasar
+                    Tiban</span></a>
+
+            <!-- Menu Desktop -->
+            <div class="nav-links">
+                <a href="index.html" target="_blank" rel="noopener" class="nav-item">Katalog</a>
+                <a href="event.html" target="_blank" rel="noopener" class="nav-item">Event</a>
+                <a href="testimoni.html" target="_blank" rel="noopener" class="nav-item">Testimoni</a>
+                <button type="button" id="btnLogout" class="btn btn-danger btn-sm">Logout</button>
+            </div>
+
+            <!-- Tombol Hamburger Mobile -->
+            <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Buka Menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Navigation Drawer Mobile -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="brand">Portal <span>Pedagang</span></span>
+            <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="index.html" target="_blank" rel="noopener" class="drawer-item">Lihat Katalog</a>
+            <a href="event.html" target="_blank" rel="noopener" class="drawer-item">Event Pasar Tiban</a>
+            <a href="testimoni.html" target="_blank" rel="noopener" class="drawer-item">Testimoni Pedagang</a>
+            <button type="button" id="btnLogoutMobile" class="btn btn-danger btn-block drawer-logout">Logout</button>
+        </div>
+    </aside>
+
+    <main class="container dashboard-main">
+        <div class="profile-banner">
+            <div>
+                <h2 id="infoNamaPedagang">-</h2>
+                <p id="infoDetailLapak">-</p>
+            </div>
+            <div id="infoStatusLapak"></div>
+        </div>
+
+        <div class="tab-menu" role="tablist">
+            <button type="button" class="tab-btn active" data-target="tabProduk">Barang Dagangan</button>
+            <button type="button" class="tab-btn" data-target="tabPendaftaran">Pendaftaran & Member</button>
+            <button type="button" class="tab-btn" data-target="tabKaos">Pesan Kaos</button>
+            <button type="button" class="tab-btn" data-target="tabRekap">Rekap Kehadiran</button>
+            <button type="button" class="tab-btn" data-target="tabRiwayatPribadi">Riwayat Kehadiran</button>
+            <button type="button" class="tab-btn" data-target="tabTestimoni">Tulis Testimoni</button>
+            <button type="button" class="tab-btn" data-target="tabProfil">Edit Profil</button>
+        </div>
+
+        <section id="tabProduk" class="tab-panel active">
+            <div class="produk-layout">
+                <div class="card">
+                    <h3 id="formProdukTitle">Upload Barang Dagangan</h3>
+                    <p class="card-subtitle">Maksimal 1 barang dagangan per lapak.</p>
+                    <form id="formProduk">
+                        <input type="hidden" id="produkId">
+                        <div class="form-group">
+                            <label for="namaProduk">Nama Barang</label>
+                            <input type="text" id="namaProduk" class="input-control"
+                                placeholder="Contoh: Nasi Kucing Bandeng" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kategoriProduk">Kategori Barang</label>
+                            <select id="kategoriProduk" class="input-control" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Makanan">Makanan</option>
+                                <option value="Minuman">Minuman</option>
+                                <option value="Jajanan Pasar">Jajanan Pasar</option>
+                                <option value="Pakaian">Pakaian</option>
+                                <option value="Mainan">Mainan</option>
+                                <option value="Sembako">Sembako</option>
+                                <option value="Jasa">Jasa</option>
+                                <option value="Perabotan Rumah Tangga">Perabotan Rumah Tangga</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="varianLainProduk">Varian Jualan Lainnya (Opsional)</label>
+                            <input type="text" id="varianLainProduk" class="input-control"
+                                placeholder="Contoh: Es jeruk, gorengan, tahu isi, aneka rasa">
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+                            <div class="form-group">
+                                <label for="hargaMinProduk">Harga Minimal (Rp)</label>
+                                <input type="number" id="hargaMinProduk" class="input-control" inputmode="numeric"
+                                    min="0" step="500" placeholder="Contoh: 5000">
+                            </div>
+                            <div class="form-group">
+                                <label for="hargaMaxProduk">Harga Maksimal (Rp)</label>
+                                <input type="number" id="hargaMaxProduk" class="input-control" inputmode="numeric"
+                                    min="0" step="500" placeholder="Contoh: 15000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hargaProduk">Harga Utama (Rp)</label>
+                            <input type="number" id="hargaProduk" class="input-control" inputmode="numeric" min="0"
+                                placeholder="5000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="deskripsiProduk">Deskripsi Singkat</label>
+                            <textarea id="deskripsiProduk" class="input-control" rows="3"
+                                placeholder="Keterangan produk..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="fotoProduk">Foto Produk (Opsional &bull; Maks. 2 MB)</label>
+                            <input type="file" id="fotoProduk" class="input-control"
+                                accept=".jpg,.jpeg,.png,.webp,image/*">
+
+                            <!-- Pratinjau Foto Sebelum Upload -->
+                            <div id="previewFotoWrap" class="foto-preview-wrap hidden">
+                                <img id="previewFotoImg" src="" alt="Pratinjau foto produk">
+                                <div class="foto-preview-bar">
+                                    <span id="previewFotoInfo" class="foto-preview-info"></span>
+                                    <button type="button" id="btnHapusPreview" class="btn-hapus-preview">Ganti /
+                                        Hapus</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inline-controls" style="display:flex;gap:10px;">
+                            <button type="button" id="btnBatalEditProduk" class="btn btn-outline hidden"
+                                style="flex:1;">
+                                Batal Edit
+                            </button>
+                            <button type="submit" id="btnSubmitProduk" class="btn btn-primary" style="flex:2;">
+                                Upload Dagangan (0/1)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Daftar Dagangan Saya (Maks. 1)</h3>
+                    <div id="listProdukSaya" class="my-product-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Pendaftaran & Status Member -->
+        <section id="tabPendaftaran" class="tab-panel">
+            <div class="produk-layout">
+                <!-- Info Status Member & Rekening -->
+                <div class="card">
+                    <h3>Status Pendaftaran & Member</h3>
+                    <div
+                        style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0;">
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                            <small style="color:#64748b;display:block;">Status Pendaftaran</small>
+                            <strong id="pedagangStatusDaftarText" style="font-size:0.98rem;">Memuat...</strong>
+                        </div>
+                        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                            <small style="color:#64748b;display:block;">Status Member</small>
+                            <strong id="pedagangStatusMemberText" style="font-size:0.98rem;">Memuat...</strong>
+                        </div>
+                    </div>
+
+                    <p style="margin-bottom:12px;">
+                        Biaya Pendaftaran: <strong id="pedagangDaftarBiaya"
+                            style="color:#2563eb;font-size:1.1rem;">-</strong>
+                    </p>
+
+                    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;">
+                        <div style="font-size:0.82rem;color:#64748b;margin-bottom:4px;">Rekening Pembayaran Pendaftaran:
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <div>
+                                <strong id="pedagangDaftarRekening" style="color:#0f172a;font-size:1rem;">Belum diatur
+                                    panitia</strong>
+                                <div id="pedagangDaftarAtasNama" style="font-size:0.85rem;color:#475569;"></div>
+                            </div>
+                            <button type="button" id="btnSalinRekDaftar" class="btn btn-outline btn-sm hidden">Salin No.
+                                Rek</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Upload Bukti Transfer Pendaftaran -->
+                <div class="card">
+                    <h3>Upload Bukti Transfer Pendaftaran</h3>
+                    <p class="card-subtitle">Jika membayar via transfer, upload bukti transfer di sini untuk
+                        diverifikasi Admin.</p>
+                    <form id="formUploadBuktiDaftar">
+                        <div class="form-group">
+                            <label for="daftarBuktiTransfer">Foto Bukti Transfer (Maks. 2 MB)</label>
+                            <input type="file" id="daftarBuktiTransfer" class="input-control"
+                                accept=".jpg,.jpeg,.png,.webp,image/*" required>
+                            <div id="previewBuktiDaftarWrap" class="foto-preview-wrap hidden" style="margin-top:8px;">
+                                <img id="previewBuktiDaftarImg" src="" alt="Preview bukti transfer">
+                                <div class="foto-preview-bar">
+                                    <span class="foto-preview-info">Pratinjau bukti transfer</span>
+                                    <button type="button" id="btnHapusBuktiDaftar"
+                                        class="btn-hapus-preview">Hapus</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="daftarKeterangan">Keterangan (Opsional)</label>
+                            <input type="text" id="daftarKeterangan" class="input-control"
+                                placeholder="Contoh: Transfer pendaftaran awal / daftar ulang">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Upload Bukti Transfer</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:20px;">
+                <h3>Riwayat Pembayaran Pendaftaran Saya</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Metode</th>
+                                <th>Nominal</th>
+                                <th>Bukti Transfer</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyRiwayatPendaftaranSaya"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabKaos" class="tab-panel">
+            <!-- Banner Info Kuota Minimal 12 Kaos -->
+            <div id="kaosKuotaBanner"
+                style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px 16px;margin-bottom:18px;">
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <strong style="color:#1e3a8a;">Info Produksi: Pesanan akan diproses jika sudah terkumpul minimal
+                        <span id="kaosMinKuotaText">12</span> kaos.</strong>
+                    <span id="kaosKuotaBadge" class="badge badge-aktif">Terkumpul: 0 / 12 pcs</span>
+                </div>
+                <div style="width:100%;height:10px;background:#dbeafe;border-radius:999px;overflow:hidden;">
+                    <div id="kaosKuotaBar" style="width:0%;height:100%;background:#2563eb;transition:width .3s ease;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="produk-layout">
+                <!-- Info Desain, Rekening, Harga & Size Chart -->
+                <div class="card">
+                    <h3>Desain & Daftar Ukuran Kaos</h3>
+                    <div style="margin:12px 0;text-align:center;">
+                        <img id="kaosDesainPreview" src="https://placehold.co/400x300/eff6ff/2563eb?text=Desain+Kaos"
+                            alt="Desain Kaos Pelapak"
+                            style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;">
+                    </div>
+                    <p style="margin-bottom:12px;">
+                        Harga Satuan: <strong id="kaosHargaSatuanText" style="color:#2563eb;font-size:1.1rem;">Rp
+                            0</strong> / pcs
+                    </p>
+
+                    <!-- Info Rekening Pembayaran -->
+                    <div id="kaosRekeningBox"
+                        style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:14px;">
+                        <div style="font-size:0.82rem;color:#64748b;margin-bottom:4px;">Rekening Pembayaran Panitia:
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <div>
+                                <strong id="kaosRekeningText" style="color:#0f172a;font-size:1rem;">Belum diatur
+                                    panitia</strong>
+                                <div id="kaosAtasNamaText" style="font-size:0.85rem;color:#475569;"></div>
+                            </div>
+                            <button type="button" id="btnSalinRekening" class="btn btn-outline btn-sm hidden">Salin No.
+                                Rek</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Ukuran</th>
+                                    <th>Panjang (cm)</th>
+                                    <th>Lebar (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodySizeChartPedagang"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Form Pemesanan Kaos -->
+                <div class="card">
+                    <h3>Form Pemesanan Kaos Pelapak</h3>
+                    <form id="formPesanKaos">
+                        <div class="form-group">
+                            <label for="kaosUkuran">Ukuran Kaos</label>
+                            <select id="kaosUkuran" class="input-control" required>
+                                <option value="">-- Pilih Ukuran --</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL (Jumbo)</option>
+                                <option value="XXXL">XXXL (Jumbo)</option>
+                                <option value="XXXXL">XXXXL (Jumbo)</option>
+                            </select>
+                        </div>
+
+                        <!-- Info otomatis jika ukuran lebih dari XL -->
+                        <div id="kaosJumboNotice" class="hidden"
+                            style="background:#fffbeb;border:1px solid #fcd34d;color:#92400e;padding:10px 12px;border-radius:10px;font-size:0.86rem;margin-bottom:14px;">
+                            <strong>Info Ukuran Jumbo:</strong> Jika ada biaya tambahan karena ukuran lebih dari XL,
+                            akan dikabari langsung oleh panitia.
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kaosLengan">Jenis Lengan</label>
+                            <select id="kaosLengan" class="input-control" required>
+                                <option value="Lengan Pendek">Lengan Pendek</option>
+                                <option value="Lengan Panjang">Lengan Panjang</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kaosJumlah">Jumlah Kaos</label>
+                            <input type="number" id="kaosJumlah" class="input-control" inputmode="numeric" min="1"
+                                max="50" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kaosBuktiBayar">Upload Bukti Pembayaran (Opsional saat pesan &bull; Maks. 2
+                                MB)</label>
+                            <input type="file" id="kaosBuktiBayar" class="input-control"
+                                accept=".jpg,.jpeg,.png,.webp,image/*">
+                            <div id="previewBuktiWrap" class="foto-preview-wrap hidden" style="margin-top:8px;">
+                                <img id="previewBuktiImg" src="" alt="Preview bukti pembayaran">
+                                <div class="foto-preview-bar">
+                                    <span class="foto-preview-info">Pratinjau bukti bayar</span>
+                                    <button type="button" id="btnHapusBukti" class="btn-hapus-preview">Hapus</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:#1e3a8a;font-weight:600;">Estimasi Total:</span>
+                            <strong id="kaosTotalEstimasi" style="color:#2563eb;font-size:1.15rem;">Rp 0</strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Pesan Kaos Sekarang</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:20px;">
+                <h3>Riwayat Pesanan Kaos Saya</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Ukuran</th>
+                                <th>Lengan</th>
+                                <th>Jumlah</th>
+                                <th>Estimasi Total</th>
+                                <th>Bukti Bayar</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyPesananKaosSaya"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:20px;">
+                <h3>Riwayat Pembayaran Cicilan Kaos Saya</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pesanan</th>
+                                <th>Nominal Dibayar</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyCicilanKaosSaya"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabRekap" class="tab-panel">
+            <div class="panel-header">
+                <h3>Rekapan Kehadiran Pribadi</h3>
+            </div>
+            <div
+                style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.9rem;line-height:1.5;">
+                <strong>Catatan Penting:</strong> Jika <strong>Izin sampai 3 kali berturut-turut</strong> (atau 3 kali
+                Kosong berturut-turut), maka status lapak menjadi <strong>HANGUS</strong> dan harus membayar biaya
+                pendaftaran ulang sebesar <strong class="text-biaya-pendaftaran">-</strong>.
+            </div>
+            <div id="rekapGrid" class="rekap-grid"></div>
+        </section>
+
+        <section id="tabRiwayatPribadi" class="tab-panel">
+            <div class="panel-header">
+                <h3>Riwayat Absensi Saya</h3>
+            </div>
+            <div
+                style="background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.9rem;line-height:1.5;">
+                <strong>Catatan Penting:</strong> Jika <strong>Izin sampai 3 kali berturut-turut</strong> (atau 3 kali
+                Kosong berturut-turut), maka status lapak menjadi <strong>HANGUS</strong> dan harus membayar biaya
+                pendaftaran ulang sebesar <strong class="text-biaya-pendaftaran">-</strong>.
+            </div>
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;align-items:start;">
+                <!-- Kiri: Riwayat Absensi Jualan -->
+                <div class="card">
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                        <h4 style="margin:0;color:#1e3a8a;">Riwayat Absensi Jualan</h4>
+                        <span id="badgeCountJualan" class="badge badge-aktif">0 catatan</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th>Retribusi</th>
+                                    <th>Ket. Bayar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyRiwayatJualan"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Kanan: Riwayat Jumpa Pelapak -->
+                <div class="card">
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                        <h4 style="margin:0;color:#7c2d12;">Riwayat Jumpa Pelapak</h4>
+                        <span id="badgeCountJumpa" class="badge badge-izin">0 catatan</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th>Denda</th>
+                                    <th>Ket. Bayar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyRiwayatJumpa"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabTestimoni" class="tab-panel">
+            <div class="produk-layout">
+                <div class="card">
+                    <h3>Bagikan Pengalaman Berjualan</h3>
+                    <form id="formTestimoni">
+                        <div class="form-group">
+                            <label for="ratingTesti">Rating (1 - 5)</label>
+                            <select id="ratingTesti" class="input-control">
+                                <option value="5">★★★★★ (5 - Sangat Puas)</option>
+                                <option value="4">★★★★☆ (4 - Puas)</option>
+                                <option value="3">★★★☆☆ (3 - Cukup)</option>
+                                <option value="2">★★☆☆☆ (2 - Kurang)</option>
+                                <option value="1">★☆☆☆☆ (1 - Sangat Kurang)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="isiTestimoni">Testimoni Anda</label>
+                            <textarea id="isiTestimoni" class="input-control" rows="4"
+                                placeholder="Ceritakan pengalaman berjualan di Pasar Tiban..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Kirim Testimoni</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Testimoni Saya</h3>
+                    <div id="listTestimoniSaya"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabProfil" class="tab-panel">
+            <div class="card card-profil">
+                <h3>Update Profil Pedagang</h3>
+                <form id="formProfilPedagang">
+                    <div class="form-group">
+                        <label for="profilNomorLapak">Nomor Lapak (Hanya bisa diubah Admin)</label>
+                        <input type="text" id="profilNomorLapak" class="input-control input-readonly" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilNama">Nama Lengkap</label>
+                        <input type="text" id="profilNama" class="input-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilJenisJualan">Jenis Jualan</label>
+                        <input type="text" id="profilJenisJualan" class="input-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilNoWa">Nomor WA</label>
+                        <input type="tel" id="profilNoWa" class="input-control" inputmode="tel"
+                            placeholder="0812xxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilPassword">Password Baru (Opsional)</label>
+                        <div class="password-wrap">
+                            <input type="password" id="profilPassword" class="input-control"
+                                placeholder="Kosongkan jika tidak ingin mengubah password">
+                            <button type="button" id="btnToggleProfilPass" class="password-toggle-btn"
+                                aria-label="Tampilkan password" aria-pressed="false">
+                                <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="icon-eye-off hidden" xmlns="http://www.w3.org/2000/svg" width="20"
+                                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                    </path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Perubahan</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/core/api.js?v=28"></script>
+    <script src="js/core/toast.js?v=3"></script>
+    <script src="js/core/confirm.js?v=3"></script>
+    <script src="js/features/auth.js?v=5"></script>
+    <script src="js/features/pedagang-produk.js?v=9"></script>
+    <script src="js/features/pedagang-pendaftaran.js?v=3"></script>
+    <script src="js/features/pedagang-kaos.js?v=6"></script>
+    <script src="js/features/pedagang-rekap.js?v=9"></script>
+    <script src="js/features/pedagang-testimoni.js?v=5"></script>
+    <script src="js/features/pedagang-profil.js?v=6"></script>
+    <script src="js/pages/pedagang-init.js?v=8"></script>
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+/* css/pengurus.css */
+
+/* =========================================
+   BACKGROUND MODERN MINIMALIST (MESH GRADIENT)
+   ========================================= */
+html,
+body {
+    background-color: #f8fafc !important;
+    /* Efek Mesh Gradient Halus (Modern UI) */
+    background-image:
+        radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.45) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.4) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(219, 234, 254, 0.3) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(241, 245, 249, 0.5) 0px, transparent 50%) !important;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+}
+
+.panitia-page-layout {
+    padding: 20px 20px 80px;
+}
+
+/* =========================================
+   STRUKTUR BAGAN (ORGANIZATION CHART)
+   ========================================= */
+.org-chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.org-level {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    width: 100%;
+    position: relative;
+    margin-top: 50px;
+}
+
+.org-level:first-child {
+    margin-top: 0;
+}
+
+/* Garis Penghubung Vertikal (Spine) ala Modern UI */
+.org-level:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.4));
+    z-index: 0;
+}
+
+/* Grid khusus tier bawahan agar rapi */
+.tier-4-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1100px;
+}
+
+.tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    max-width: 1150px;
+    width: 100%;
+}
+
+/* =========================================
+   KARTU PANITIA - MODERN UI
+   ========================================= */
+.panitia-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.7);
+    border-radius: 26px;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    max-width: 280px;
+    /* Sedikit dilebarkan agar seimbang dengan foto besar */
+    width: 100%;
+}
+
+/* Efek Jajaran Inti (Penanggung Jawab, Pembina, Ketua) */
+.panitia-card.is-core {
+    background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08);
+}
+
+.panitia-card.is-core .panitia-jabatan {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.3);
+}
+
+/* Efek Hover Modern Melayang (Floating) */
+.panitia-card:hover {
+    transform: translateY(-8px);
+    border-color: #bfdbfe;
+    box-shadow: 0 24px 40px -10px rgba(37, 99, 235, 0.12), 0 10px 15px -6px rgba(37, 99, 235, 0.05);
+}
+
+/* Foto Profil Kotak Melengkung (Squircle) - DIPERBESAR */
+.foto-wrap {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.foto-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #bfdbfe 0%, transparent 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.panitia-card:hover .foto-wrap::after {
+    opacity: 1;
+}
+
+.panitia-foto {
+    width: 155px;
+    /* Naik dari 110px */
+    height: 155px;
+    /* Naik dari 110px */
+    border-radius: 26px;
+    object-fit: cover;
+    object-position: center top;
+    border: 4px solid #ffffff;
+    background: #f1f5f9;
+    box-shadow: 0 10px 20px -4px rgba(15, 23, 42, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panitia-card:hover .panitia-foto {
+    transform: scale(1.04);
+    box-shadow: 0 14px 28px -6px rgba(37, 99, 235, 0.22);
+}
+
+/* Tipografi Kartu */
+.panitia-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.panitia-nama {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.panitia-jabatan {
+    align-self: center;
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    border: 1px solid #dbeafe;
+    letter-spacing: 0.02em;
+}
+
+.panitia-bidang {
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Tombol Hubungi WA - Gaya Pill Elegan */
+.panitia-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    color: #334155;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 1px solid #e2e8f0;
+    width: auto;
+    min-width: 140px;
+    transition: all 0.2s ease;
+}
+
+.panitia-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.4);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   MEDIA QUERIES UNTUK RESPONSIVITAS
+   ========================================= */
+
+/* Tablet & HP Layar Besar */
+@media (max-width: 768px) {
+    .org-level {
+        gap: 16px;
+        margin-top: 40px;
+    }
+
+    .org-level:not(:first-child)::before {
+        top: -40px;
+        height: 40px;
+    }
+
+    .panitia-card {
+        padding: 22px 18px;
+        max-width: 260px;
+    }
+
+    .panitia-foto {
+        width: 135px;
+        /* Naik dari 96px */
+        height: 135px;
+        /* Naik dari 96px */
+        border-radius: 24px;
+    }
+
+    .panitia-btn {
+        padding: 9px 16px;
+    }
+}
+
+/* HP Layar Standar / Kecil */
+@media (max-width: 480px) {
+    .panitia-page-layout {
+        padding: 16px 16px 40px;
+    }
+
+    .org-level {
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .org-level:not(:first-child)::before {
+        top: -32px;
+        height: 32px;
+    }
+
+    .tier-grid,
+    .tier-4-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    .panitia-card {
+        max-width: 100%;
+        padding: 24px 18px;
+        border-radius: 22px;
+        box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .foto-wrap {
+        margin-bottom: 16px;
+    }
+
+    .panitia-foto {
+        width: 130px !important;
+        /* Naik dari 88px */
+        height: 130px !important;
+        /* Naik dari 88px */
+        border-radius: 22px !important;
+    }
+
+    .panitia-nama {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+
+    .panitia-jabatan {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        margin-bottom: 8px;
+    }
+
+    .panitia-bidang {
+        font-size: 0.82rem;
+        margin-bottom: 18px;
+    }
+
+    .panitia-btn {
+        width: 100%;
+        min-width: unset;
+        padding: 10px 16px;
+        border-radius: 12px;
+    }
+}

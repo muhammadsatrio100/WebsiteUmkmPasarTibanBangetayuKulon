@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=4">
+    <link rel="stylesheet" href="css/auth.css?v=3">
+</head>
+
+<body class="auth-body">
+    <div class="auth-card">
+        <div class="auth-header">
+            <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="auth-logo"
+                onerror="const fb=document.createElement('div');fb.className='auth-logo';fb.textContent='PT';this.replaceWith(fb);">
+            <h2>Pasar Tiban Bangetayu Kulon</h2>
+            <p>Masuk ke dashboard sesuai peran Anda</p>
+        </div>
+
+        <div class="role-tabs" role="tablist" aria-label="Pilih Peran Login">
+            <button type="button" class="role-tab active" data-role="admin" role="tab"
+                aria-selected="true">Admin</button>
+            <button type="button" class="role-tab" data-role="pedagang" role="tab"
+                aria-selected="false">Pedagang</button>
+            <button type="button" class="role-tab" data-role="panitia" role="tab" aria-selected="false">Panitia</button>
+        </div>
+
+        <form id="loginForm">
+            <input type="hidden" id="loginRole" value="admin">
+            <div class="form-group">
+                <label id="labelIdentifier" for="identifier">Username Admin</label>
+                <input type="text" id="identifier" class="input-control" placeholder="admin" autocomplete="username"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" class="input-control" placeholder="Masukkan password"
+                        autocomplete="current-password" required>
+                    <button type="button" id="btnTogglePassword" class="toggle-password-btn"
+                        aria-label="Lihat password">
+                        <svg id="iconEyeOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg id="iconEyeClose" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94">
+                            </path>
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="loginError" class="alert-error hidden" role="alert" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk Sekarang</button>
+        </form>
+
+        <div class="auth-footer">
+            <small id="loginHint">Demo Admin: <b>admin</b> / <b>admin123</b></small>
+            <a href="index.html">&larr; Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script src="js/core/api.js?v=6"></script>
+    <script src="js/core/toast.js?v=2"></script>
+    <script src="js/features/auth.js?v=4"></script>
+</body>
+
+</html>

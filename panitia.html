@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Panitia - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=8">
+    <link rel="stylesheet" href="css/panitia.css?v=3">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <span class="brand">Portal Panitia <span>Pasar Tiban</span></span>
+            <div class="nav-links">
+                <a href="alokasi-lapak.html" class="nav-item">Alokasi Lapak Libur</a>
+                <a href="izin-libur.html" target="_blank" rel="noopener" class="nav-item">Form Izin Libur</a>
+                <a href="index.html" target="_blank" rel="noopener" class="nav-item">Lihat Web</a>
+                <button type="button" id="btnLogout" class="btn btn-danger btn-sm">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container dashboard-main">
+        <div class="panitia-banner">
+            <div>
+                <h2 id="infoNamaPanitia">-</h2>
+                <p>Absensi Kehadiran Panitia Pasar Tiban Bangetayu Kulon</p>
+            </div>
+            <div class="clock-box">
+                <small>Waktu Saat Ini (WIB)</small>
+                <strong id="liveClock">--:--:--</strong>
+            </div>
+        </div>
+
+        <div class="absensi-grid">
+            <!-- 1. Pasar Minggu (Wajib GPS Maks. 5m & Batas Tepat Waktu 06:15 WIB) -->
+            <div class="absensi-card card-highlight">
+                <div class="card-badge">Wajib GPS (Maks. 5m) &bull; Tepat Waktu &le; 06:15 WIB</div>
+                <h3>Kegiatan Pasar Minggu</h3>
+                <p>Absensi kehadiran bertugas di lokasi Pasar Tiban Bangetayu Kulon. Tetap bisa absen lewat jam 06:15
+                    WIB (tercatat terlambat).</p>
+                <div id="gpsStatus" class="gps-status">Status GPS: Menunggu klik absensi...</div>
+                <button type="button" id="btnAbsenPasar" class="btn btn-primary btn-block">Absen Pasar Minggu</button>
+            </div>
+
+            <!-- 2. Jumpa Pelapak -->
+            <div class="absensi-card">
+                <div class="card-badge badge-neutral">Kegiatan Rutin</div>
+                <h3>Jumpa Pelapak</h3>
+                <p>Absensi kehadiran pertemuan koordinasi bersama para pelapak.</p>
+                <button type="button" id="btnAbsenPelapak" class="btn btn-outline btn-block">Absen Jumpa
+                    Pelapak</button>
+            </div>
+
+            <!-- 3. Jumpa Panitia -->
+            <div class="absensi-card">
+                <div class="card-badge badge-neutral">Rapat Internal</div>
+                <h3>Jumpa Panitia</h3>
+                <p>Absensi kehadiran rapat evaluasi dan koordinasi internal panitia.</p>
+                <button type="button" id="btnAbsenPanitia" class="btn btn-outline btn-block">Absen Jumpa
+                    Panitia</button>
+            </div>
+
+            <!-- 4. Kerja Bakti -->
+            <div class="absensi-card">
+                <div class="card-badge badge-neutral">Kebersihan Pasar</div>
+                <h3>Kerja Bakti</h3>
+                <p>Absensi kehadiran kegiatan bersih-bersih dan perawatan area pasar.</p>
+                <button type="button" id="btnAbsenKerjaBakti" class="btn btn-outline btn-block">Absen Kerja
+                    Bakti</button>
+            </div>
+        </div>
+
+        <!-- Rekap Kehadiran 5 Periode -->
+        <section class="rekap-section">
+            <h3>Rekap Kehadiran Saya</h3>
+            <div id="rekapPanitiaGrid" class="rekap-grid"></div>
+        </section>
+
+        <!-- Riwayat Kehadiran & Jam Kedatangan -->
+        <section class="history-section">
+            <div class="history-header">
+                <h3>Riwayat Kehadiran & Jam Kedatangan</h3>
+                <select id="filterPeriodePanitia" class="input-control filter-periode"
+                    aria-label="Filter Periode Kehadiran">
+                    <option value="ALL">Semua Periode</option>
+                    <option value="7">1 Minggu Terakhir</option>
+                    <option value="30">1 Bulan Terakhir</option>
+                    <option value="90">3 Bulan Terakhir</option>
+                    <option value="180">6 Bulan Terakhir</option>
+                    <option value="365">1 Tahun Terakhir</option>
+                </select>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jam Kedatangan & Status (WIB)</th>
+                            <th>Jenis Kegiatan</th>
+                            <th>Lokasi / Jarak</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRiwayatPanitia"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/core/api.js?v=28"></script>
+    <script src="js/core/toast.js?v=4"></script>
+    <script src="js/core/confirm.js?v=3"></script>
+    <script src="js/features/auth.js?v=5"></script>
+    <script src="js/features/panitia-absensi.js?v=6"></script>
+    <script src="js/pages/panitia-init.js?v=2"></script>
+</body>
+
+</html>

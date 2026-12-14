@@ -1,0 +1,282 @@
+html,
+body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.auth-body {
+    --auth-blue: #2563eb;
+    --auth-blue-dark: #1d4ed8;
+    --auth-blue-light: #3b82f6;
+    --auth-blue-soft: #eff6ff;
+    --auth-blue-border: #bfdbfe;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background:
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.22), transparent 48%),
+        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.14), transparent 50%),
+        linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #e0f2fe 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 34px 30px;
+    border-radius: 22px;
+    border: 1px solid rgba(191, 219, 254, 0.75);
+    box-shadow: 0 22px 45px -12px rgba(37, 99, 235, 0.16);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.auth-logo {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--auth-blue) 0%, var(--auth-blue-light) 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.45);
+}
+
+.auth-header h2 {
+    color: #0f172a;
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 0.88rem;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.role-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 22px;
+    background: var(--auth-blue-soft);
+    border: 1px solid var(--auth-blue-border);
+    padding: 5px;
+    border-radius: 14px;
+}
+
+.role-tab {
+    padding: 10px 6px;
+    min-height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.role-tab:hover {
+    color: var(--auth-blue);
+}
+
+.role-tab.active {
+    background: #ffffff;
+    color: var(--auth-blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+/* Penyesuaian input & tombol di dalam kartu login agar identik biru */
+.auth-card .input-control {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-card .input-control:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--auth-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+/* ===== TOGGLE LIHAT/SEMBUNYIKAN PASSWORD ===== */
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap .input-control {
+    width: 100%;
+    padding-right: 46px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.toggle-password-btn:hover {
+    color: var(--auth-blue);
+    background: var(--auth-blue-soft);
+}
+
+.toggle-password-btn:focus-visible {
+    outline: 2px solid var(--auth-blue);
+    outline-offset: 1px;
+}
+
+.auth-card .btn-primary {
+    background: linear-gradient(135deg, var(--auth-blue) 0%, var(--auth-blue-light) 100%);
+    border: none;
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 20px -6px rgba(37, 99, 235, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-card .btn-primary:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px -6px rgba(37, 99, 235, 0.52);
+}
+
+.alert-error {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #64748b;
+}
+
+.auth-footer a {
+    color: var(--auth-blue);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+
+.auth-footer a:hover {
+    background: var(--auth-blue-soft);
+    color: var(--auth-blue-dark);
+}
+
+/* ===== MOBILE / HP (<= 480px) ===== */
+@media (max-width: 480px) {
+    .auth-body {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 26px 20px;
+        border-radius: 18px;
+        box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.14);
+    }
+
+    .auth-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 1.05rem;
+    }
+
+    .auth-header {
+        margin-bottom: 20px;
+    }
+
+    .auth-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .auth-header p {
+        font-size: 0.84rem;
+    }
+
+    .role-tabs {
+        margin-bottom: 18px;
+        padding: 4px;
+        border-radius: 12px;
+    }
+
+    .role-tab {
+        font-size: 0.8rem;
+        padding: 9px 4px;
+    }
+
+    /* Mencegah auto-zoom di iPhone/Safari saat mengetik */
+    .auth-card .input-control {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    .auth-card .btn-primary {
+        min-height: 48px;
+        font-size: 0.94rem;
+    }
+}
+
+/* ===== HP LAYAR KECIL (<= 360px) ===== */
+@media (max-width: 360px) {
+    .auth-card {
+        padding: 22px 16px;
+    }
+
+    .role-tab {
+        font-size: 0.75rem;
+    }
+}

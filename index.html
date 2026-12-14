@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasar Tiban Bangetayu Kulon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=8">
+  <link rel="stylesheet" href="css/landing.css?v=21">
+  <link rel="stylesheet" href="css/aturan.css?v=2">
+</head>
+
+<body>
+  <div id="pageLoadingOverlay" class="page-loading-overlay" aria-live="polite">
+    <div class="page-loading-box">
+      <span class="page-loading-spinner"></span>
+      <span>Memuat data</span>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <!-- Brand dengan Logo Modern -->
+      <a href="index.html" class="brand-wrap">
+        <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="brand-logo">
+        <span class="brand">Pasar Tiban <span>Bangetayu Kulon</span></span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <div class="nav-links">
+        <a href="#katalog" class="nav-item">Katalog</a>
+        <a href="#lapak-aktif" class="nav-item">Data Lapak</a>
+        <a href="izin-libur.html" class="nav-item">Izin Libur</a>
+        <a href="waiting-list.html" class="nav-item">Waiting List</a>
+        <a href="#lapakRamadhanSection" id="navLapakRamadhan" class="nav-item hidden">Lapak Ramadhan</a>
+        <a href="pengurus.html" class="nav-item">Panitia</a>
+        <a href="event.html" class="nav-item">Event</a>
+        <a href="aturan.html" class="nav-item">Aturan</a>
+        <a href="testimoni.html" class="nav-item">Testimoni</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </div>
+
+      <!-- Tombol Hamburger Mobile -->
+      <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Buka Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Navigation Drawer Mobile -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand-wrap">
+        <img src="assets/logo_pasar_rakyat.jpg" alt="Logo" class="brand-logo" style="width: 32px; height: 32px;">
+        <span class="brand">Pasar Tiban</span>
+      </div>
+      <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Tutup Menu">&times;</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#katalog" class="drawer-item">Katalog Dagangan</a>
+      <a href="#lapak-aktif" class="drawer-item">Data Lapak Aktif</a>
+      <a href="izin-libur.html" class="drawer-item">Form Izin Libur Pelapak</a>
+      <a href="waiting-list.html" class="drawer-item">Pendaftaran Waiting List</a>
+      <a href="#lapakRamadhanSection" id="drawerLapakRamadhan" class="drawer-item hidden">Lapak Ramadhan</a>
+      <a href="pengurus.html" class="drawer-item">Struktur Kepanitiaan</a>
+      <a href="event.html" class="drawer-item">Event & Agenda</a>
+      <a href="aturan.html" class="drawer-item">Aturan & Tata Tertib</a>
+      <a href="testimoni.html" class="drawer-item">Testimoni Pedagang</a>
+      <a href="login.html" class="btn btn-primary btn-block drawer-login">Login Portal</a>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-brand">
+        <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="hero-logo">
+        <div class="hero-brand-text">
+          <span class="hero-pill">Pasar Rakyat Digital • Semarang</span>
+          <h1>Pasar Tiban Bangetayu Kulon</h1>
+        </div>
+      </div>
+
+      <p>
+        Temukan aneka jajanan tradisional, kuliner lokal, pakaian,
+        hingga kebutuhan harian langsung dari pedagang warga
+        Bangetayu Kulon.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span id="statLapakAktif">0</span>
+          <small>Lapak Aktif</small>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <span id="statJumlahPedagang">0</span>
+          <small>Jumlah Pedagang</small>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <span id="statJumlahPanitia">0</span>
+          <small>Panitia Pengelola</small>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <span id="statTotalProduk">0</span>
+          <small>Produk Dijual</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="katalog" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Katalog Barang Dagangan</h2>
+          <p class="section-sub">Produk terbaru yang diunggah langsung oleh pedagang</p>
+        </div>
+        <div class="katalog-controls">
+          <select id="filterKategori" class="input-control" aria-label="Filter Kategori Produk">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Makanan">Makanan</option>
+            <option value="Minuman">Minuman</option>
+            <option value="Jajanan Pasar">Jajanan Pasar</option>
+            <option value="Pakaian">Pakaian</option>
+            <option value="Mainan">Mainan</option>
+            <option value="Sembako">Sembako</option>
+            <option value="Jasa">Jasa</option>
+            <option value="Perabotan Rumah Tangga">Perabotan Rumah Tangga</option>
+          </select>
+          <input type="search" id="searchProduk" class="input-control search-box"
+            placeholder="Cari makanan, pakaian, atau pedagang..." aria-label="Cari Produk">
+        </div>
+      </div>
+      <div id="katalogGrid" class="product-grid"></div>
+      <div id="katalogPagination" class="pagination-bar" aria-label="Navigasi halaman katalog"></div>
+    </section>
+
+    <section id="lapak-aktif" class="section">
+      <div class="section-header">
+        <div>
+          <h2>Data Lapak & Status Kehadiran</h2>
+          <p class="section-sub">Pedagang terdaftar, status peringatan, dan rekap kehadiran lapak</p>
+        </div>
+        <div class="katalog-controls">
+          <select id="filterStatusLapak" class="input-control" aria-label="Filter Status Lapak">
+            <option value="ALL">Semua Lapak</option>
+            <option value="AKTIF">Lapak Aktif</option>
+            <option value="LIBUR">Lapak Libur</option>
+            <option value="WARNING">Lapak Warning (2x Izin/Kosong)</option>
+            <option value="HANGUS">Lapak Hangus</option>
+          </select>
+          <input type="search" id="searchLapak" class="input-control search-box"
+            placeholder="Cari no. lapak, nama pelapak, atau jualan..." aria-label="Cari Lapak">
+        </div>
+      </div>
+      <div id="lapakGrid" class="lapak-grid"></div>
+      <div id="lapakPagination" class="pagination-bar" aria-label="Navigasi halaman lapak"></div>
+
+      <!-- Blok Informasi Pendaftaran Waiting List -->
+      <div
+        style="margin-top: 32px; text-align: center; background: #eff6ff; padding: 24px; border-radius: 16px; border: 1px dashed #bfdbfe;">
+        <h3 style="color: #1e3a8a; margin-bottom: 8px;">Ingin Berjualan di Pasar Tiban?</h3>
+        <p style="color: #475569; font-size: 0.9rem; margin-bottom: 16px;">Lapak saat ini mungkin sedang penuh.
+          Daftarkan diri Anda ke dalam Waiting List, panitia akan menghubungi Anda saat ada lapak yang kosong.</p>
+        <a href="waiting-list.html" class="btn btn-primary">Daftar Waiting List</a>
+      </div>
+    </section>
+
+    <!-- ===== SECTION LAPAK RAMADHAN (MUNCUL JIKA DIAKTIFKAN ADMIN) ===== -->
+    <section id="lapakRamadhanSection" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h2 id="ramadhanSectionTitle">Lapak Ramadhan</h2>
+          <p class="section-sub">Pendaftaran pelapak & rekap kehadiran Lapak Ramadhan</p>
+        </div>
+        <button type="button" id="btnBukaDaftarRamadhan" class="btn btn-primary">+ Daftar Lapak Ramadhan</button>
+      </div>
+      <div id="ramadhanGrid" class="lapak-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Sistem Monitoring Pasar Tiban Bangetayu Kulon, Semarang.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Produk -->
+  <div id="productModal" class="product-modal" aria-hidden="true">
+    <div class="product-modal-backdrop" id="productModalBackdrop"></div>
+    <div class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProdukNama">
+      <button type="button" id="btnCloseProductModal" class="product-modal-close" aria-label="Tutup">&times;</button>
+      <div class="product-modal-img-wrap">
+        <img id="modalProdukFoto" src="" alt="">
+        <span id="modalProdukKategori" class="product-cat-badge"></span>
+      </div>
+      <div class="product-modal-body">
+        <h3 id="modalProdukNama"></h3>
+        <div id="modalProdukHarga" class="product-price"></div>
+        <div id="modalProdukVarian" class="product-variants hidden"
+          style="margin: 8px 0; font-size: 0.85rem; color: #475569;"></div>
+        <p id="modalProdukDeskripsi" class="product-modal-desc"></p>
+        <div class="product-meta">
+          <span id="modalProdukLapak" class="lapak-pill"></span>
+          <strong id="modalProdukPedagang" class="pedagang-name"></strong>
+        </div>
+        <a id="modalProdukWa" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block">
+          Beli via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Rekapan Kehadiran Lapak -->
+  <div id="lapakRekapModal" class="product-modal" aria-hidden="true">
+    <div class="product-modal-backdrop" id="lapakRekapBackdrop"></div>
+    <div class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rekapLapakTitle"
+      style="max-width: 640px;">
+      <button type="button" id="btnCloseLapakRekapModal" class="product-modal-close"
+        style="top: 16px; right: 16px; left: auto;" aria-label="Tutup">&times;</button>
+      <div class="product-modal-body" id="lapakRekapBody" style="padding-top: 24px;">
+        <h3 id="rekapLapakTitle">Rekap Kehadiran Lapak</h3>
+        <p id="rekapLapakSub" style="color:#64748b;font-size:0.88rem;margin-bottom:14px;"></p>
+        <div id="lapakRekapContent">Memuat rekapan kehadiran...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pendaftaran Lapak Ramadhan -->
+  <div id="modalDaftarRamadhan" class="product-modal" aria-hidden="true">
+    <div class="product-modal-backdrop" id="rmModalBackdrop"></div>
+    <div class="product-modal-dialog" role="dialog" aria-modal="true"
+      style="padding: 24px; display: flex; flex-direction: column;">
+      <button type="button" id="btnCloseRmModal" class="product-modal-close"
+        style="top: 16px; right: 16px; left: auto;">&times;</button>
+      <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; color: #0f172a;">Pendaftaran Lapak Ramadhan
+      </h3>
+      <form id="formDaftarRamadhan">
+        <div class="form-group">
+          <label for="rmNama">Nama Lengkap</label>
+          <input type="text" id="rmNama" class="input-control" placeholder="Nama lengkap Anda" required>
+        </div>
+        <div class="form-group">
+          <label for="rmJualan">Jenis Jualan</label>
+          <input type="text" id="rmJualan" class="input-control" placeholder="Contoh: Takjil, Kolak, Es Buah" required>
+        </div>
+        <div class="form-group">
+          <label for="rmHp">No WhatsApp Aktif</label>
+          <input type="tel" id="rmHp" class="input-control" inputmode="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label for="rmAlamat">Alamat</label>
+          <textarea id="rmAlamat" class="input-control" rows="2" placeholder="Alamat lengkap Anda" required></textarea>
+        </div>
+        <button type="submit" id="btnSubmitRm" class="btn btn-primary btn-block" style="margin-top: 8px;">Kirim
+          Pendaftaran Ramadhan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/core/api.js?v=28"></script>
+  <script src="js/core/toast.js?v=6"></script>
+  <script src="js/features/landing.js?v=23"></script>
+</body>
+
+</html>

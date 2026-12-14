@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alokasi Lapak Libur - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=8">
+    <link rel="stylesheet" href="css/admin.css?v=13">
+    <link rel="stylesheet" href="css/alokasi-lapak.css?v=3">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="al-brand">
+                <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="al-brand-logo"
+                    onerror="this.style.display='none'">
+                <span class="brand">Alokasi <span>Lapak Libur</span></span>
+            </a>
+            <div class="nav-links al-nav-actions">
+                <button type="button" id="btnCopyLinkAlokasi" class="btn btn-outline btn-sm">Salin Link Grup</button>
+                <a href="panitia.html" id="btnBackDashboard" class="btn btn-outline btn-sm">Portal Panitia</a>
+                <a href="izin-libur.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Form Izin</a>
+                <button type="button" id="btnLogoutAlokasi" class="btn btn-danger btn-sm hidden">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container al-main">
+        <!-- Header Halaman -->
+        <section class="al-header-card">
+            <div class="al-header-info">
+                <span class="al-pill-role" id="alUserBadge">Mode Link Grup Panitia</span>
+                <h1>Alokasi Pengganti Lapak Libur</h1>
+                <p>
+                    Pilih lapak izin libur di kotak <strong>kiri</strong>, lalu atur penggantinya dari
+                    <strong>Waiting List</strong> atau <strong>Pelapak Luar</strong> di kotak <strong>kanan</strong>.
+                </p>
+            </div>
+            <div class="al-header-controls">
+                <div class="al-date-group">
+                    <label for="alTanggal">Jadwal Pasar Minggu</label>
+                    <div class="al-date-row">
+                        <input type="date" id="alTanggal" class="input-control">
+                        <button type="button" id="btnAlMingguTerdekat" class="btn btn-outline btn-sm hidden">
+                            Minggu Terdekat
+                        </button>
+                    </div>
+                    <small id="alTanggalLabel">Memuat jadwal...</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ringkasan Statistik -->
+        <section class="al-stats-grid">
+            <div class="al-stat-card">
+                <small>Total Lapak Libur</small>
+                <strong id="alStatTotal">0</strong>
+            </div>
+            <div class="al-stat-card is-kosong">
+                <small>Masih Kosong</small>
+                <strong id="alStatKosong">0</strong>
+            </div>
+            <div class="al-stat-card is-tawar">
+                <small>Sedang Ditawarkan</small>
+                <strong id="alStatDitawarkan">0</strong>
+            </div>
+            <div class="al-stat-card is-terisi">
+                <small>Sudah Terisi</small>
+                <strong id="alStatTerisi">0</strong>
+            </div>
+        </section>
+
+        <!-- Toolbar Filter & Share WA -->
+        <section class="al-toolbar-card">
+            <div class="al-filter-top">
+                <div class="al-pills" id="alStatusPills">
+                    <button type="button" class="al-pill active" data-status="ALL">Semua</button>
+                    <button type="button" class="al-pill" data-status="Kosong">Masih Kosong</button>
+                    <button type="button" class="al-pill" data-status="Ditawarkan">Ditawarkan</button>
+                    <button type="button" class="al-pill" data-status="Terisi">Sudah Terisi</button>
+                </div>
+                <div class="al-share-actions">
+                    <button type="button" id="btnShareKosongWa" class="btn btn-outline btn-sm">
+                        &#128227; Info Lapak Kosong (WA)
+                    </button>
+                    <button type="button" id="btnShareRekapWa" class="btn btn-primary btn-sm"
+                        style="background:#16a34a;border-color:#16a34a;">
+                        &#128172; Share Rekap Alokasi (WA)
+                    </button>
+                </div>
+            </div>
+
+            <div class="al-filter-inputs">
+                <div class="al-field">
+                    <label for="alFilterSumber">Sumber Pengganti</label>
+                    <select id="alFilterSumber" class="input-control">
+                        <option value="ALL">Semua Sumber</option>
+                        <option value="Waiting List">Waiting List</option>
+                        <option value="Pelapak Luar">Pelapak Luar</option>
+                    </select>
+                </div>
+                <div class="al-field al-field-search">
+                    <label for="alSearch">Cari Lapak / Pemilik / Pengganti</label>
+                    <input type="search" id="alSearch" class="input-control"
+                        placeholder="Ketik no. lapak, nama pemilik, nama pengganti, atau jualan...">
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Split Dua Kotak: Kiri = List Lapak Libur | Kanan = Pelapak Pengganti -->
+        <section class="al-split-grid">
+            <!-- KOTAK KIRI: LIST LAPAK LIBUR -->
+            <div class="al-box al-box-left">
+                <div class="al-box-head">
+                    <div>
+                        <h3>List Lapak Libur</h3>
+                        <small id="alCountInfo">0 lapak izin libur</small>
+                    </div>
+                    <span class="al-retribusi-chip">
+                        Retribusi: <strong id="alRetribusiLabel">Rp 10.000</strong>
+                    </span>
+                </div>
+
+                <div id="alLiburCardsList" class="al-libur-cards">
+                    <div class="al-empty-box">Memuat daftar lapak libur...</div>
+                </div>
+            </div>
+
+            <!-- KOTAK KANAN: PELAPAK PENGGANTI -->
+            <div class="al-box al-box-right">
+                <div class="al-box-head">
+                    <div>
+                        <h3>Pelapak Pengganti</h3>
+                        <small id="alSelectedLapakInfo">Pilih lapak libur di sebelah kiri</small>
+                    </div>
+                    <span id="alSelectedStatusBadge" class="al-status-badge is-kosong">Belum Dipilih</span>
+                </div>
+
+                <div id="alEmptyRightState" class="al-empty-box">
+                    Klik salah satu lapak izin libur pada kotak di sebelah kiri untuk mencari atau mengatur pelapak
+                    pengganti.
+                </div>
+
+                <form id="formAlokasiLapak" class="hidden" autocomplete="off">
+                    <input type="hidden" id="alModalLiburId">
+                    <input type="hidden" id="alModalWlId">
+                    <input type="hidden" id="alExistingAlokasiId">
+
+                    <!-- Info Ringkas Lapak Terpilih -->
+                    <div id="alSelectedSummary" class="al-selected-summary"></div>
+
+                    <!-- Aksi Cepat jika Sudah Ada Pengganti -->
+                    <div id="alExistingActions" class="al-existing-bar hidden">
+                        <button type="button" id="btnQuickTerisi" class="btn btn-primary btn-sm hidden"
+                            style="background:#16a34a;border-color:#16a34a;">
+                            &#10003; Tandai Terisi
+                        </button>
+                        <a id="btnQuickWa" href="#" target="_blank" rel="noopener" class="btn-wa-inline hidden">
+                            &#128172; Chat WA
+                        </a>
+                        <button type="button" id="btnQuickKosongkan" class="btn btn-danger btn-sm">
+                            Kosongkan
+                        </button>
+                    </div>
+
+                    <!-- Pilih Sumber Pengganti -->
+                    <div class="form-group">
+                        <label>Sumber Pelapak Pengganti</label>
+                        <div class="al-source-switch" role="tablist">
+                            <button type="button" class="al-source-btn active" data-source="Waiting List">
+                                Dari Waiting List (<span id="alWlAvailableCount">0</span>)
+                            </button>
+                            <button type="button" class="al-source-btn" data-source="Pelapak Luar">
+                                Pelapak Luar (Belum Terdaftar)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Pilihan Waiting List -->
+                    <div id="panelWaitingListPicker" class="al-wl-picker">
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label for="alSearchWl">Cari Antrian Waiting List</label>
+                            <input type="search" id="alSearchWl" class="input-control"
+                                placeholder="Cari nama, jenis jualan, atau alamat antrian...">
+                        </div>
+                        <div id="alWlListContainer" class="al-wl-list"></div>
+                    </div>
+
+                    <!-- Form Detail Pengganti (No. WA Opsional) -->
+                    <div class="al-form-grid">
+                        <div class="form-group">
+                            <label for="alNamaPengganti">Nama Pelapak Pengganti *</label>
+                            <input type="text" id="alNamaPengganti" class="input-control"
+                                placeholder="Nama lengkap pengganti" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="alJualanPengganti">Jenis Jualan *</label>
+                            <input type="text" id="alJualanPengganti" class="input-control"
+                                placeholder="Contoh: Es Teh / Jajanan / Pakaian" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="alHpPengganti">Nomor WhatsApp (Opsional)</label>
+                            <input type="tel" id="alHpPengganti" class="input-control" inputmode="tel"
+                                placeholder="Opsional: 08xxxxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="alStatusAlokasi">Status Alokasi</label>
+                            <select id="alStatusAlokasi" class="input-control" required>
+                                <option value="Terisi">Terisi (Sudah Deal / Siap Jualan)</option>
+                                <option value="Ditawarkan">Ditawarkan (Menunggu Konfirmasi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alAlamatPengganti">Alamat / Asal (Opsional)</label>
+                        <input type="text" id="alAlamatPengganti" class="input-control"
+                            placeholder="Contoh: Bangetayu Kulon / Penggaron">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alCatatan">Catatan Panitia (Opsional)</label>
+                        <input type="text" id="alCatatan" class="input-control"
+                            placeholder="Contoh: Bawa meja sendiri / Menempati sementara">
+                    </div>
+
+                    <div class="al-form-footer">
+                        <button type="button" id="btnTawarWaModal" class="btn btn-wa-inline hidden">
+                            &#128172; Kirim Tawaran WA
+                        </button>
+                        <div class="al-form-footer-right">
+                            <button type="button" id="btnResetFormPengganti" class="btn btn-outline">Reset</button>
+                            <button type="submit" id="btnSubmitAlokasi" class="btn btn-primary">Simpan
+                                Pengganti</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/core/api.js?v=28"></script>
+    <script src="js/core/toast.js?v=3"></script>
+    <script src="js/core/confirm.js?v=4"></script>
+    <script src="js/pages/alokasi-lapak.js?v=3"></script>
+</body>
+
+</html>

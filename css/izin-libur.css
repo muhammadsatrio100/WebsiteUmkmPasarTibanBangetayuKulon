@@ -1,0 +1,597 @@
+/* ===== HALAMAN IZIN LIBUR PELAPAK (MODERN & RESPONSIF) ===== */
+.il-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(96, 165, 250, 0.35), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(30, 64, 175, 0.45), transparent 50%),
+        linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 48%, #2563eb 100%);
+    color: #ffffff;
+    padding: 44px 0 38px;
+    text-align: center;
+}
+
+.il-hero h1 {
+    font-size: clamp(1.45rem, 3.8vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.il-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: rgba(239, 246, 255, 0.92);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.il-layout {
+    display: grid;
+    grid-template-columns: 1.32fr 1fr;
+    gap: 24px;
+    padding: 32px 20px 56px;
+    align-items: start;
+}
+
+.il-form-box,
+.il-list-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+    min-width: 0;
+}
+
+.il-form-header {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 2px dashed #f1f5f9;
+}
+
+.il-form-header h2 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.il-form-header p {
+    font-size: 0.87rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ===== CATATAN ATURAN IZIN & KEHADIRAN ===== */
+.il-rule-note {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    color: #1e3a8a;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+.il-rule-title {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #1e3a8a;
+}
+
+.il-rule-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.il-rule-list li {
+    padding-left: 2px;
+}
+
+.il-retribusi-nominal {
+    color: #1d4ed8;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ===== TANGGAL TERKUNCI & BANNER TUTUP ===== */
+.il-closed-banner {
+    background: #fff1f2;
+    border: 1px solid #fda4af;
+    border-left: 4px solid #e11d48;
+    color: #9f1239;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.il-closed-banner strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.92rem;
+}
+
+.il-locked-date-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.il-locked-date {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700;
+    padding-right: 108px !important;
+    cursor: not-allowed;
+    border-color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.il-lock-tag {
+    position: absolute;
+    right: 10px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.il-deadline-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    line-height: 1.45;
+}
+
+.il-deadline-hint.is-closed {
+    color: #be123c;
+}
+
+.il-form-box .input-control:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ===== INPUT DUA ARAH & AUTOCOMPLETE ===== */
+.il-dual-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 12px;
+}
+
+.il-autocomplete {
+    position: relative;
+    min-width: 0;
+}
+
+.il-suggest-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.18);
+    max-height: 230px;
+    overflow-y: auto;
+    z-index: 60;
+    padding: 4px;
+}
+
+.il-suggest-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background-color 0.15s ease;
+}
+
+.il-suggest-item:hover,
+.il-suggest-item:focus {
+    background: #eff6ff;
+    outline: none;
+}
+
+.il-suggest-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #0f172a;
+}
+
+.il-suggest-no {
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.il-suggest-sub {
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+/* ===== STATUS VALIDASI DATABASE ===== */
+.il-verify-box {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.il-verify-box.is-valid {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.il-verify-box.is-multi {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.il-verify-box.is-error {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #be123c;
+}
+
+.il-submit-btn {
+    min-height: 48px;
+    font-size: 0.96rem;
+    border-radius: 12px;
+}
+
+.il-submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== PANEL DAFTAR LAPAK LIBUR (MODERN CARD UI) ===== */
+.il-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.il-list-header>div {
+    min-width: 0;
+    flex: 1;
+}
+
+.il-list-header h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.28;
+    margin-bottom: 3px;
+}
+
+.il-list-header small {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* ===== COUNTER CHIP JUMLAH LAPAK LIBUR ===== */
+.il-count-chip,
+#ilTotalCount {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1px solid #fdba74;
+    box-shadow: 0 3px 10px -3px rgba(234, 88, 12, 0.22);
+    line-height: 1;
+}
+
+.il-count-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
+}
+
+.il-count-label {
+    color: #9a3412;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.il-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.il-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #ea580c;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.il-item-card:hover {
+    transform: translateY(-1px);
+    border-color: #fdba74;
+    box-shadow: 0 10px 20px -10px rgba(234, 88, 12, 0.22);
+}
+
+.il-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.il-item-no {
+    display: inline-flex;
+    align-items: center;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.il-item-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.il-item-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ea580c;
+    flex-shrink: 0;
+}
+
+.il-item-body {
+    min-width: 0;
+}
+
+.il-item-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.il-item-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.il-item-reason {
+    background: #fff7ed;
+    border: 1px solid #ffedd5;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    color: #9a3412;
+    font-weight: 600;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.il-item-reason span {
+    color: #c2410c;
+    font-weight: 800;
+}
+
+.il-empty {
+    text-align: center;
+    padding: 28px 16px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    color: #64748b;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+/* ===== RESPONSIF TABLET & MOBILE ===== */
+@media (max-width: 900px) {
+    .il-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 16px 40px;
+    }
+}
+
+@media (max-width: 640px) {
+    .il-hero {
+        padding: 26px 0 24px;
+        border-bottom-left-radius: 22px;
+        border-bottom-right-radius: 22px;
+    }
+
+    .il-form-box,
+    .il-list-box {
+        padding: 18px 15px;
+        border-radius: 16px;
+    }
+
+    .il-rule-note {
+        padding: 12px 13px;
+        font-size: 0.8rem;
+    }
+
+    .il-rule-title {
+        font-size: 0.83rem;
+    }
+
+    .il-locked-date {
+        font-size: 0.86rem;
+        padding-right: 92px !important;
+    }
+
+    .il-lock-tag {
+        font-size: 0.66rem;
+        padding: 3px 8px;
+        right: 8px;
+    }
+
+    .il-dual-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .il-item-card:hover {
+        transform: none;
+    }
+}
+
+/* ===== HP LAYAR KECIL (<= 380px / 320px) ===== */
+@media (max-width: 380px) {
+    .il-layout {
+        padding: 18px 12px 36px;
+    }
+
+    .il-form-box,
+    .il-list-box {
+        padding: 16px 13px;
+    }
+
+    .il-rule-note {
+        padding: 11px 12px;
+        font-size: 0.78rem;
+    }
+
+    .il-rule-list {
+        padding-left: 16px;
+        gap: 5px;
+    }
+
+    .il-list-header {
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .il-list-header h3 {
+        font-size: 1rem;
+    }
+
+    .il-list-header small {
+        font-size: 0.75rem;
+    }
+
+    .il-count-chip,
+    #ilTotalCount {
+        gap: 6px;
+        padding: 3px 10px 3px 3px;
+    }
+
+    .il-count-num {
+        min-width: 22px;
+        height: 22px;
+        font-size: 0.73rem;
+    }
+
+    .il-count-label {
+        font-size: 0.73rem;
+    }
+
+    .il-item-card {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .il-item-no {
+        font-size: 0.71rem;
+        padding: 3px 8px;
+    }
+
+    .il-item-badge {
+        font-size: 0.66rem;
+        padding: 3px 8px;
+    }
+
+    .il-item-name {
+        font-size: 0.92rem;
+    }
+}

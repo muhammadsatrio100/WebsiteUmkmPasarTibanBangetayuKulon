@@ -1,0 +1,693 @@
+/* ===== HALAMAN ALOKASI LAPAK LIBUR (SPLIT KIRI-KANAN & RESPONSIF) ===== */
+.al-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.al-brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.al-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.al-main {
+    padding-top: 24px;
+    padding-bottom: 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ===== HEADER CARD ===== */
+.al-header-card {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.35);
+}
+
+.al-header-info {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.al-pill-role {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.al-header-info h1 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 800;
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+.al-header-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(239, 246, 255, 0.92);
+    line-height: 1.55;
+    max-width: 560px;
+}
+
+.al-header-controls {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 14px 16px;
+    min-width: 260px;
+}
+
+.al-date-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: rgba(239, 246, 255, 0.9);
+    margin-bottom: 6px;
+}
+
+.al-date-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.al-date-row .input-control {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: transparent;
+    font-weight: 700;
+}
+
+.al-date-row .btn-outline {
+    background: #ffffff;
+    color: #1d4ed8;
+    border-color: #ffffff;
+    white-space: nowrap;
+}
+
+.al-date-group small {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #dbeafe;
+}
+
+/* ===== STATS GRID ===== */
+.al-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.al-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.al-stat-card small {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.al-stat-card strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.al-stat-card.is-kosong {
+    border-left: 4px solid #ea580c;
+}
+
+.al-stat-card.is-kosong strong {
+    color: #c2410c;
+}
+
+.al-stat-card.is-tawar {
+    border-left: 4px solid #d97706;
+}
+
+.al-stat-card.is-tawar strong {
+    color: #b45309;
+}
+
+.al-stat-card.is-terisi {
+    border-left: 4px solid #16a34a;
+}
+
+.al-stat-card.is-terisi strong {
+    color: #15803d;
+}
+
+/* ===== TOOLBAR FILTER ===== */
+.al-toolbar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.al-filter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.al-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.al-pill {
+    padding: 7px 14px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.al-pill:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.al-pill.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.al-share-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.al-filter-inputs {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.al-field label {
+    display: block;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+/* ===== SPLIT GRID KIRI (LIST LAPAK LIBUR) & KANAN (PELAPAK PENGGANTI) ===== */
+.al-split-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.92fr) minmax(360px, 1.18fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.al-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.07);
+    min-width: 0;
+}
+
+.al-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.al-box-head h3 {
+    margin: 0 0 2px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.al-box-head small {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.al-retribusi-chip {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Daftar Kartu Lapak Libur di Kotak Kiri */
+.al-libur-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.al-libur-card {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #ea580c;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.16s ease;
+}
+
+.al-libur-card:hover {
+    background: #fff7ed;
+    border-color: #fdba74;
+}
+
+.al-libur-card.is-active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    border-left-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.al-libur-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.al-no-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.al-libur-owner {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.al-sub-text {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.al-reason-tag {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #9a3412;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.al-libur-pengganti-line {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #15803d;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.al-libur-pengganti-line.is-empty {
+    color: #c2410c;
+    font-weight: 600;
+}
+
+/* Status & Sumber Badge */
+.al-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.al-status-badge.is-kosong {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+}
+
+.al-status-badge.is-ditawarkan {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.al-status-badge.is-terisi {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.al-source-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.al-source-badge.is-wl {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.al-source-badge.is-luar {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+/* Kotak Kanan: Form & Picker Pelapak Pengganti */
+.al-empty-box {
+    text-align: center;
+    padding: 36px 18px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    color: #64748b;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.al-selected-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.al-existing-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.btn-wa-inline {
+    background: #16a34a;
+    color: #ffffff;
+    border: 1px solid #16a34a;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.btn-wa-inline:hover {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.al-source-switch {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.al-source-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.al-source-btn.active {
+    background: #ffffff;
+    color: #1d4ed8;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.al-wl-picker {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.al-wl-list {
+    max-height: 185px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.al-wl-item {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+}
+
+.al-wl-item:hover:not(:disabled) {
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
+.al-wl-item.is-selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.al-wl-item:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f1f5f9;
+}
+
+.al-wl-rank {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-right: 6px;
+}
+
+.al-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.al-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.al-form-footer-right {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* ===== RESPONSIF TABLET & MOBILE ===== */
+@media (max-width: 960px) {
+    .al-split-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .al-libur-cards {
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 900px) {
+    .al-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .al-header-controls {
+        width: 100%;
+    }
+
+    .al-filter-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .al-main {
+        padding-top: 16px;
+        gap: 14px;
+    }
+
+    .al-header-card {
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .al-box {
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
+
+    .al-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .al-source-switch {
+        grid-template-columns: 1fr;
+    }
+
+    .al-share-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .al-share-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .al-share-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .al-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .al-form-footer-right {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .al-form-footer-right .btn {
+        flex: 1;
+    }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izin Libur Pelapak - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=7">
+    <link rel="stylesheet" href="css/landing.css?v=20">
+    <link rel="stylesheet" href="css/izin-libur.css?v=5">
+</head>
+
+<body>
+    <div id="pageLoadingOverlay" class="page-loading-overlay" aria-live="polite">
+        <div class="page-loading-box">
+            <span class="page-loading-spinner"></span>
+            <span>Memuat data lapak</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand-wrap">
+                <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="brand-logo">
+                <span class="brand">Pasar Tiban <span>Bangetayu Kulon</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#katalog" class="nav-item">Katalog</a>
+                <a href="index.html#lapak-aktif" class="nav-item">Data Lapak</a>
+                <a href="izin-libur.html" class="nav-item" style="color:#2563eb;font-weight:700;">Izin Libur</a>
+                <a href="waiting-list.html" class="nav-item">Waiting List</a>
+                <a href="aturan.html" class="nav-item">Aturan</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+            </div>
+
+            <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Buka Menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="brand-wrap">
+                <img src="assets/logo_pasar_rakyat.jpg" alt="Logo" class="brand-logo"
+                    style="width: 32px; height: 32px;">
+                <span class="brand">Pasar Tiban</span>
+            </div>
+            <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="index.html#katalog" class="drawer-item">Katalog Dagangan</a>
+            <a href="index.html#lapak-aktif" class="drawer-item">Data Lapak Aktif</a>
+            <a href="izin-libur.html" class="drawer-item" style="color:#2563eb;font-weight:700;">Izin Libur Pelapak</a>
+            <a href="waiting-list.html" class="drawer-item">Waiting List</a>
+            <a href="aturan.html" class="drawer-item">Aturan &amp; Tata Tertib</a>
+            <a href="login.html" class="btn btn-primary btn-block drawer-login">Login Portal</a>
+        </div>
+    </aside>
+
+    <header class="il-hero">
+        <div class="container">
+            <span class="hero-pill" id="ilTanggalBadge">Jadwal Pasar Minggu Terdekat</span>
+            <h1>Form Izin Libur Pelapak</h1>
+            <p>
+                Berhalangan jualan minggu ini? Cukup masukkan <strong>Nomor Lapak</strong> atau <strong>Nama
+                    Anda</strong>.
+                Lapak otomatis ditandai <strong>Libur</strong> di web pengunjung dan tercatat <strong>Izin</strong> di
+                absensi panitia.
+            </p>
+        </div>
+    </header>
+
+    <main class="container il-layout">
+        <!-- Kolom Kiri: Form Izin Libur -->
+        <section class="il-form-box">
+            <div class="il-form-header">
+                <h2>Ajukan Izin Libur</h2>
+                <p>Lupa nomor lapak? Cukup ketik <strong>Nama Anda</strong>. Atau ketik <strong>Nomor Lapak</strong>
+                    untuk cek nama terdaftar.</p>
+            </div>
+
+            <div class="il-rule-note" id="ilRuleNote">
+                <strong class="il-rule-title">Catatan Aturan Izin &amp; Kehadiran:</strong>
+                <ul class="il-rule-list">
+                    <li>
+                        Pengajuan izin libur maksimal <strong>Jumat pukul 19.00 WIB</strong> (bebas retribusi
+                        <strong>Rp 0</strong>).
+                    </li>
+                    <li>
+                        <strong>Tidak izin</strong> (kosong tanpa keterangan) wajib membayar retribusi sebesar
+                        <strong class="il-retribusi-nominal">Memuat...</strong> sesuai ketentuan panitia.
+                    </li>
+                    <li>
+                        <strong>3 kali berturut-turut</strong> izin maupun tidak izin, lapak dinyatakan
+                        <strong>HANGUS</strong> jika tidak membayar minimal <strong>1 kali retribusi</strong>
+                        (<strong class="il-retribusi-nominal">Memuat...</strong>).
+                    </li>
+                    <li>
+                        Jika dalam <strong>3 bulan</strong> ketidakhadiran (izin atau tidak hadir)
+                        <strong>lebih dari 50%</strong>, lapak akan <strong>dievaluasi oleh panitia</strong>
+                        untuk menentukan status hangus atau tidaknya.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Banner Otomatis Muncul jika Lewat Jumat 19.00 WIB -->
+            <div id="ilClosedBanner" class="il-closed-banner hidden" role="alert"></div>
+
+            <form id="formIzinLibur" autocomplete="off">
+                <input type="hidden" id="ilLapakId">
+                <input type="hidden" id="ilTanggal">
+
+                <div class="form-group">
+                    <label for="ilTanggalDisplay">Tanggal Libur (Terkunci Otomatis)</label>
+                    <div class="il-locked-date-wrap">
+                        <input type="text" id="ilTanggalDisplay" class="input-control il-locked-date"
+                            value="Memuat jadwal Minggu..." readonly aria-readonly="true">
+                        <span class="il-lock-tag">&#128274; Terkunci</span>
+                    </div>
+                    <small id="ilDeadlineInfo" class="il-deadline-hint">Batas pengajuan: Jumat pukul 19.00 WIB</small>
+                </div>
+
+                <div class="il-dual-grid">
+                    <div class="form-group il-autocomplete">
+                        <label for="ilNomorLapak">Nomor Lapak</label>
+                        <input type="text" id="ilNomorLapak" class="input-control" placeholder="Contoh: S-01"
+                            autocomplete="off">
+                        <div id="suggestNomorLapak" class="il-suggest-list hidden" role="listbox"></div>
+                    </div>
+
+                    <div class="form-group il-autocomplete">
+                        <label for="ilNamaPedagang">Nama Pelapak</label>
+                        <input type="text" id="ilNamaPedagang" class="input-control"
+                            placeholder="Ketik nama jika lupa no. lapak..." autocomplete="off">
+                        <div id="suggestNamaPedagang" class="il-suggest-list hidden" role="listbox"></div>
+                    </div>
+                </div>
+
+                <!-- Indikator Validasi Database Real-time -->
+                <div id="ilVerifyBox" class="il-verify-box is-idle" aria-live="polite">
+                    Ketik <strong>Nomor Lapak</strong> atau <strong>Nama Pelapak</strong> untuk mengecek data di
+                    database.
+                </div>
+
+                <div class="form-group">
+                    <label for="ilAlasan">Alasan Libur (Opsional)</label>
+                    <input type="text" id="ilAlasan" class="input-control"
+                        placeholder="Contoh: Acara keluarga / Sakit / Keperluan mendadak">
+                </div>
+
+                <button type="submit" id="btnSubmitIzinLibur" class="btn btn-primary btn-block il-submit-btn" disabled>
+                    Kirim Izin Libur
+                </button>
+            </form>
+        </section>
+
+        <!-- Kolom Kanan: Daftar Lapak yang Sedang Izin Libur -->
+        <section class="il-list-box">
+            <div class="il-list-header">
+                <div>
+                    <h3>Lapak Libur Terdaftar</h3>
+                    <small id="ilListTanggalLabel">Memuat jadwal...</small>
+                </div>
+                <span class="il-count-chip" id="ilTotalCount">
+                    <strong class="il-count-num">0</strong>
+                    <span class="il-count-label">Lapak</span>
+                </span>
+            </div>
+
+            <div id="lapakLiburList" class="il-list-container">
+                <div class="il-empty">Memuat daftar lapak libur...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Sistem Monitoring Pasar Tiban Bangetayu Kulon, Semarang.</p>
+        </div>
+    </footer>
+
+    <script src="js/core/api.js?v=27"></script>
+    <script src="js/core/toast.js?v=2"></script>
+    <script src="js/pages/izin-libur.js?v=5"></script>
+</body>
+
+</html>

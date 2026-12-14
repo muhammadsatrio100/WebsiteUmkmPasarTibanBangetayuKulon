@@ -1,0 +1,703 @@
+/* ===== ADMIN ABSENSI PANITIA (MODERN UI - RESPONSIF DESKTOP, TABLET & MOBILE) ===== */
+.apa-wrapper,
+.apa-wrapper * {
+    box-sizing: border-box;
+}
+
+.apa-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ===== KARTU STATISTIK RINGKAS ===== */
+.apa-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.apa-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.apa-stat-card small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.apa-stat-card strong {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.apa-stat-card.is-hadir {
+    border-left: 4px solid #16a34a;
+}
+
+.apa-stat-card.is-hadir strong {
+    color: #15803d;
+}
+
+.apa-stat-card.is-belum {
+    border-left: 4px solid #f59e0b;
+}
+
+.apa-stat-card.is-belum strong {
+    color: #b45309;
+}
+
+/* ===== TOOLBAR KEGIATAN, TANGGAL & CARI ===== */
+.apa-toolbar {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(170px, 210px) minmax(0, 1.4fr);
+    gap: 12px;
+    align-items: end;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.apa-field {
+    min-width: 0;
+}
+
+.apa-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.apa-field .input-control {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ===== FILTER PILLS & EXPORT ===== */
+.apa-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.apa-filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.apa-pill {
+    padding: 8px 15px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.apa-pill:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.apa-pill.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.apa-btn-export {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.apa-btn-export:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* ===== DAFTAR KARTU ABSENSI 1-KLIK ===== */
+.apa-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+}
+
+.apa-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.apa-card:hover {
+    transform: translateY(-2px);
+    border-color: #bfdbfe;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
+}
+
+.apa-card.sudah-hadir {
+    background: #f8fafc;
+    border-color: #bbf7d0;
+}
+
+.apa-card.tidak-hadir {
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.apa-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.apa-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.apa-card.sudah-hadir .apa-avatar {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.apa-card.tidak-hadir .apa-avatar {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.apa-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.apa-name {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.apa-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.apa-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.apa-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 100%;
+}
+
+.apa-badge-tepat {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.apa-badge-kuning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.apa-badge-merah {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.apa-badge-jam {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* ===== TOMBOL AKSI KARTU ===== */
+.apa-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.apa-btn-hadir {
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 9px 14px;
+    min-height: 38px;
+    border-radius: 11px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+}
+
+.apa-btn-hadir:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+}
+
+.apa-btn-hadir:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.apa-btn-edit {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.apa-btn-edit:hover:not(:disabled) {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.apa-btn-batal {
+    border: 1px solid #fecaca;
+    background: #fff1f2;
+    color: #be123c;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.apa-btn-batal:hover:not(:disabled) {
+    background: #ffe4e6;
+}
+
+.apa-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 32px 16px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* ===== REKAP 4 PERIODE (1 BLN, 3 BLN, 6 BLN, 1 THN) & SHARE WA ===== */
+.rekap-panitia-box {
+    width: 100%;
+    min-width: 0;
+}
+
+.rekap-panitia-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.apa-share-select {
+    width: auto;
+    min-width: 240px;
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.rekap-period-caption {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: -4px;
+}
+
+.rekap-panitia-box .rekap-periods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.rekap-panitia-box .rekap-period-item {
+    min-width: 0;
+    padding: 6px 4px;
+}
+
+.rekap-panitia-box .rekap-card-jam {
+    white-space: normal;
+    text-align: right;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+/* ===== FILTER RIWAYAT ABSENSI PANITIA ===== */
+.apa-riwayat-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+/* ===== TABLET (<= 1024px) ===== */
+@media (max-width: 1024px) {
+    .apa-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .apa-toolbar .apa-field-search {
+        grid-column: 1 / -1;
+    }
+
+    .apa-list {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    .apa-riwayat-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rekap-panitia-header {
+        align-items: flex-start;
+    }
+
+    .rekap-panitia-actions {
+        width: 100%;
+    }
+
+    .apa-share-select {
+        flex: 1 1 220px;
+    }
+}
+
+/* ===== MODE MOBILE / HP (<= 768px) ===== */
+@media (max-width: 768px) {
+    .apa-wrapper {
+        gap: 14px;
+    }
+
+    .apa-stats {
+        gap: 8px;
+    }
+
+    .apa-stat-card {
+        padding: 12px 8px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .apa-stat-card small {
+        font-size: 0.66rem;
+    }
+
+    .apa-stat-card strong {
+        font-size: 1.25rem;
+    }
+
+    .apa-toolbar {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .apa-toolbar .apa-field-search {
+        grid-column: 1 / -1;
+    }
+
+    .apa-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .apa-filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+    }
+
+    .apa-filter-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .apa-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 38px;
+    }
+
+    .apa-btn-export {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .apa-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .apa-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        border-radius: 14px;
+        gap: 12px;
+    }
+
+    .apa-card:hover {
+        transform: none;
+    }
+
+    .apa-name,
+    .apa-sub {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Tombol aksi otomatis proporsional: 1 tombol = 100%, 2 tombol = 50% / 50% */
+    .apa-actions {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .apa-btn-hadir,
+    .apa-btn-edit,
+    .apa-btn-batal {
+        flex: 1 1 120px;
+        width: auto;
+        min-height: 44px;
+        font-size: 0.88rem;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    /* Header Rekap & Share WA di HP */
+    .rekap-panitia-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .rekap-panitia-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .apa-share-select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .rekap-panitia-actions .btn {
+        width: 100%;
+        min-height: 42px;
+        font-size: 0.82rem;
+        padding: 8px 10px;
+    }
+
+    /* Filter Riwayat: 2 kolom di tablet kecil / HP landscape */
+    .apa-riwayat-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .apa-riwayat-filters .input-control,
+    .apa-toolbar .input-control {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    /* Label kartu vertikal tabel Riwayat Absensi Panitia di HP */
+    #tbodyRiwayatAbsensiPanitia td:nth-child(1)::before {
+        content: "Tanggal";
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(2)::before {
+        content: "Jam Hadir";
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(3)::before {
+        content: "Panitia";
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(4)::before {
+        content: "Kegiatan";
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(5)::before {
+        content: "Status";
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(6) {
+        display: block;
+        padding: 10px 0 0 0;
+        margin-top: 2px;
+        border-top: 1px dashed #e2e8f0;
+        text-align: left;
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(6)::before {
+        content: none;
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(6)>div {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+        width: 100%;
+    }
+
+    #tbodyRiwayatAbsensiPanitia td:nth-child(6) .btn {
+        flex: 1 1 90px;
+        height: auto;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 0.84rem;
+        justify-content: center;
+    }
+}
+
+/* ===== HP STANDAR (<= 520px) ===== */
+@media (max-width: 520px) {
+
+    .apa-toolbar,
+    .apa-riwayat-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .rekap-panitia-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .rekap-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .rekap-panitia-box .rekap-card-jam {
+        text-align: left;
+    }
+}
+
+/* ===== HP LAYAR KECIL (<= 400px) ===== */
+@media (max-width: 400px) {
+    .apa-stat-card small {
+        font-size: 0.6rem;
+    }
+
+    .apa-stat-card strong {
+        font-size: 1.12rem;
+    }
+
+    /* 4 kotak periode menjadi 2x2 agar angka tidak sempit di layar kecil */
+    .rekap-panitia-box .rekap-periods {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .apa-actions {
+        flex-direction: column;
+    }
+
+    .apa-btn-hadir,
+    .apa-btn-edit,
+    .apa-btn-batal {
+        width: 100%;
+        flex: none;
+    }
+}

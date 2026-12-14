@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event & Agenda - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=6">
+    <link rel="stylesheet" href="css/event.css?v=3">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand" style="text-decoration:none;">Pasar Tiban <span>Bangetayu
+                    Kulon</span></a>
+
+            <!-- Menu Desktop -->
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Katalog</a>
+                <a href="event.html" class="nav-item" style="color:#2563eb;font-weight:700;">Event</a>
+                <a href="testimoni.html" class="nav-item">Testimoni</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+            </div>
+
+            <!-- Tombol Hamburger Mobile -->
+            <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Buka Menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Navigation Drawer Mobile -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="brand">Pasar Tiban <span>Bangetayu Kulon</span></span>
+            <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="index.html" class="drawer-item">Katalog Dagangan</a>
+            <a href="event.html" class="drawer-item" style="color:#2563eb;font-weight:700;">Event & Agenda</a>
+            <a href="testimoni.html" class="drawer-item">Testimoni Pedagang</a>
+            <a href="login.html" class="btn btn-primary btn-block drawer-login">Login Portal</a>
+        </div>
+    </aside>
+
+    <header class="event-hero">
+        <div class="container">
+            <h1>Event & Agenda Pasar Tiban</h1>
+            <p>Temukan jadwal kegiatan seru, bazar spesial, hingga hiburan menarik di Pasar Tiban Bangetayu Kulon.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="event-toolbar">
+            <div class="event-filter-pills" id="eventFilterPills">
+                <button type="button" class="event-pill active" data-status="ALL">Semua Event</button>
+                <button type="button" class="event-pill" data-status="Sedang Berlangsung">Sedang Berlangsung</button>
+                <button type="button" class="event-pill" data-status="Akan Datang">Akan Datang</button>
+                <button type="button" class="event-pill" data-status="Selesai">Selesai</button>
+            </div>
+            <div class="event-search-box">
+                <input type="search" id="searchEventInput" class="input-control"
+                    placeholder="Cari nama event, lokasi, atau #hastag...">
+            </div>
+        </div>
+
+        <div id="eventGrid" class="event-grid">
+            <div class="event-empty">Memuat daftar event...</div>
+        </div>
+    </main>
+
+    <!-- Modal Detail Event -->
+    <div id="modalDetailEvent" class="event-modal hidden" role="dialog" aria-modal="true"
+        aria-labelledby="detailEventTitle">
+        <div class="event-modal-dialog">
+            <div class="event-modal-header">
+                <h3 id="detailEventTitle">Detail Event</h3>
+                <button type="button" id="btnCloseDetailEvent" class="event-modal-close"
+                    aria-label="Tutup">&times;</button>
+            </div>
+            <div id="detailEventBody" class="event-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/core/api.js?v=19"></script>
+    <script src="js/core/toast.js?v=3"></script>
+    <script src="js/pages/event-init.js?v=3"></script>
+</body>
+
+</html>

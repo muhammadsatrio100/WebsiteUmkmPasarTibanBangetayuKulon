@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Waiting List - Pasar Tiban Bangetayu Kulon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=7">
+    <link rel="stylesheet" href="css/landing.css?v=17">
+    <!-- Link file CSS khusus halaman ini -->
+    <link rel="stylesheet" href="css/waiting-list.css?v=2">
+</head>
+
+<body>
+    <div id="pageLoadingOverlay" class="page-loading-overlay" aria-live="polite">
+        <div class="page-loading-box">
+            <span class="page-loading-spinner"></span>
+            <span>Memuat data</span>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand-wrap">
+                <img src="assets/logo_pasar_rakyat.jpg" alt="Logo Pasar Tiban" class="brand-logo">
+                <span class="brand">Pasar Tiban <span>Bangetayu Kulon</span></span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="nav-links">
+                <a href="index.html#katalog" class="nav-item">Katalog</a>
+                <a href="index.html#lapak-aktif" class="nav-item">Daftar Lapak</a>
+                <a href="waiting-list.html" class="nav-item" style="color:#2563eb;font-weight:700;">Waiting List</a>
+                <a href="pengurus.html" class="nav-item">Panitia</a>
+                <a href="event.html" class="nav-item">Event</a>
+                <a href="testimoni.html" class="nav-item">Testimoni</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+            </div>
+
+            <button type="button" id="btnMobileMenu" class="mobile-menu-btn" aria-label="Buka Menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+    <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="brand-wrap">
+                <img src="assets/logo_pasar_rakyat.jpg" alt="Logo" class="brand-logo"
+                    style="width: 32px; height: 32px;">
+                <span class="brand">Pasar Tiban</span>
+            </div>
+            <button type="button" id="btnCloseDrawer" class="drawer-close" aria-label="Tutup Menu">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="index.html#katalog" class="drawer-item">Katalog Dagangan</a>
+            <a href="index.html#lapak-aktif" class="drawer-item">Daftar Lapak Aktif</a>
+            <a href="waiting-list.html" class="drawer-item" style="color:#2563eb;font-weight:700;">Daftar Waiting
+                List</a>
+            <a href="pengurus.html" class="drawer-item">Struktur Kepanitiaan</a>
+            <a href="event.html" class="drawer-item">Event & Agenda</a>
+            <a href="testimoni.html" class="drawer-item">Testimoni Pedagang</a>
+            <a href="login.html" class="btn btn-primary btn-block drawer-login">Login Portal</a>
+        </div>
+    </aside>
+
+    <header class="hero" style="padding: 40px 20px; min-height: auto;">
+        <div class="container hero-content" style="max-width: 800px;">
+            <h1 style="font-size: 2.2rem; margin-bottom: 12px;">Pendaftaran Waiting List Lapak</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">
+                Ingin berjualan di Pasar Tiban Bangetayu Kulon? Lapak saat ini mungkin sedang penuh. Daftarkan diri
+                Anda, panitia akan menghubungi saat ada lapak yang tersedia.
+            </p>
+        </div>
+    </header>
+
+    <main class="container wl-layout">
+        <!-- Kolom Kiri: Form Pendaftaran -->
+        <div class="wl-form-box">
+            <div class="wl-form-header">
+                <h3 class="wl-form-title">Isi Data Pendaftaran</h3>
+                <p class="wl-form-desc">Lengkapi data di bawah dengan benar. Kami akan menghubungi via WhatsApp jika ada
+                    slot kosong.</p>
+            </div>
+
+            <form id="formWaitingList">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="wlNama" class="input-control" placeholder="Tuliskan nama lengkap Anda"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Jualan</label>
+                    <input type="text" id="wlJualan" class="input-control"
+                        placeholder="Contoh: Aneka Gorengan, Pakaian Anak" required>
+                </div>
+                <div class="form-group">
+                    <label>No WhatsApp Aktif</label>
+                    <input type="tel" id="wlHp" class="input-control" inputmode="tel" placeholder="08xxxxxxxxxx"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Tinggal Lengkap</label>
+                    <textarea id="wlAlamat" class="input-control" rows="3" placeholder="Sertakan RT/RW atau nama jalan"
+                        required></textarea>
+                </div>
+                <button type="submit" id="btnSubmitWl" class="btn btn-primary btn-block"
+                    style="margin-top: 12px; font-size: 1.05rem; padding: 14px;">
+                    Kirim Pendaftaran Antrian
+                </button>
+            </form>
+        </div>
+
+        <!-- Kolom Kanan: Daftar Antrian Saat Ini -->
+        <div>
+            <div class="wl-queue-header">
+                <h3 class="wl-queue-title">Antrian Saat Ini</h3>
+                <span class="badge badge-aktif" id="wlTotalCount">0 Calon Pelapak</span>
+            </div>
+            <div id="waitingListGrid" class="wl-list-container">
+                <!-- Data Antrian akan dimuat di sini -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container">
+            <p>&copy; 2026 Sistem Monitoring Pasar Tiban Bangetayu Kulon, Semarang.</p>
+        </div>
+    </footer>
+
+    <script src="js/core/api.js?v=25"></script>
+    <script src="js/pages/waiting-list.js?v=3"></script>
+</body>
+
+</html>
